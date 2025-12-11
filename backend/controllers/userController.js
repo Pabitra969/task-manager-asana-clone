@@ -1,0 +1,60 @@
+const { createUser, findByEmail, listAllUsers, createUserByAdmin } = require('../models/userModel');
+const { hashPassword, comparePassword, signToken } = require('../utils/auth');
+
+async function signup(req, res) {
+  try {
+    const { email, password, first_name, last_name } = req.body;
+    if (!email || !password) return res.status(400).json({ message: 'email & password required' });
+    const existing = await findByEmail(email);
+    if (existing) return res.status(400).json({ message: 'Email already exists' });
+    const password_hash = await hashPassword(password);
+    const user = await createUser({ email, password_hash, first_name, last_name });
+    const token = signToken({ user_id: user.user_id });
+    res.json({ user: { user_id: user.user_id, email: user.email, first_name, last_name, role: user.role }, token });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error from signup' });
+  }
+}
+
+async function login(req, res) {
+  try {
+    const { email, password } = req.body;
+    const user = await findByEmail(email);
+    if (!user) return res.status(400).json({ message: 'Invalid credentials' });
+    const ok = await comparePassword(password, user.password_hash);
+    if (!ok) return res.status(400).json({ message: 'Invalid credentials' });
+    const token = signToken({ user_id: user.user_id });
+    res.json({ token, user: { user_id: user.user_id, email: user.email, first_name: user.first_name, last_name: user.last_name, role: user.role }});
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error from login' });
+  }
+}
+
+async function getAllUsers(req, res) {
+  try {
+    const projects = await listAllUsers();
+    res.json(projects);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Server error from getAllUsers' });
+  }
+}
+
+async function addUser(req, res) {
+  try {
+    const { email, password, first_name, last_name} = req.body;
+    if (!email || !password) return res.status(400).json({ message: 'email & password required' });
+    const existing = await findByEmail(email);
+    if (existing) return res.status(400).json({ message: 'Email already exists' });
+    const password_hash = await hashPassword(password);
+    const user = await createUserByAdmin({ email, password_hash, first_name, last_name });
+    const token = signToken({ user_id: user.user_id });
+    res.json({ user: { user_id: user.user_id, email: user.email, first_name, last_name, role: user.role }, token });
+  } catch (error) {
+    
+  }
+}
+
+module.exports = { signup, login, getAllUsers, addUser };
