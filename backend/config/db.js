@@ -141,6 +141,25 @@ const createDefaultAdmin = async () => {
   }
 };
 
+const createDefaultStatuses = async () => {
+  try {
+    const existing = await pool.query(`SELECT * FROM statuses LIMIT 4`);
+    if (existing.rows.length > 3) {
+      console.log('✔ Default statuses exist, skipping creation');
+      return;
+    }
+
+    await pool.query(`INSERT INTO statuses (status_name, status_color, is_default) VALUES ('To Do', '#ADB0B8', TRUE)`);
+    await pool.query(`INSERT INTO statuses (status_name, status_color, is_default) VALUES ('In Progress', '#6A9EFF', TRUE)`);
+    await pool.query(`INSERT INTO statuses (status_name, status_color, is_default) VALUES ('Done', '#FFA76C', TRUE)`);
+    await pool.query(`INSERT INTO statuses (status_name, status_color, is_default) VALUES ('Archived', '#6BCF7A', TRUE)`);
+    console.log('🎉 Default statuses created');
+  } catch (err) {
+    console.error('Error creating default statuses', err);
+    throw err;
+  }
+};
+
 /* ===== Initialize DB ===== */
 const initializeDb = async () => {
   try {
@@ -153,6 +172,7 @@ const initializeDb = async () => {
     await createTaskFilesTable();
 
     await createDefaultAdmin();
+    await createDefaultStatuses();
 
     console.log('🎉 All database tables created and admin initialized');
   } catch (err) {

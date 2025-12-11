@@ -2,7 +2,7 @@ const { createProject, listProjects } = require('../models/projectModel');
 
 async function createProjectHandler(req, res) {
   try {
-    const { name, description, status_id = "" } = req.body;
+    const { name, description, status_id = "1" } = req.body;
 
     if (!name) return res.status(400).json({ message: "Project name is required" });
 
@@ -11,7 +11,7 @@ async function createProjectHandler(req, res) {
 
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: "Server error" });
+    res.status(500).json({ message: "Server error from createProjectHandler" });
   }
 }
 

@@ -9,7 +9,7 @@ const { createProjectHandler, getAllProjects } = require("../controllers/project
 // Admin creates project
 router.post("/create", userAuth, adminAuth, createProjectHandler);
 
-// Users & Admins can view all projects
+// Get all projects
 // router.get("/", userAuth, getAllProjects);
 
 module.exports = router;
