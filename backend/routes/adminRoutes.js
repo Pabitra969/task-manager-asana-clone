@@ -8,6 +8,5 @@ const { getAllUsers, addUser, deleteUsers } = require('../controllers/userContro
 router.get('/dashboard', userAuth, adminAuth, getAdminDashboard);
 router.get('/users', userAuth, adminAuth, getAllUsers)
 router.post('/addUser', userAuth, adminAuth, addUser);
-router.post('deleteUsers', userAuth, adminAuth, deleteUsers);
-
+router.post('/deleteUsers', userAuth, adminAuth, deleteUsers);
 module.exports = router;
