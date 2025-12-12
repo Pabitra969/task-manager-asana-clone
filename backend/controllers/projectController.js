@@ -15,6 +15,18 @@ async function createProjectHandler(req, res) {
   }
 }
 
+async function deleteProjectHandler(req, res) {
+  const { project_id } = req.body;
+  if (!project_id) return res.status(400).json({ message: "Project ID is required" });
+  try {
+    const project = await deleteProject(project_id);
+    res.json(project);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Server error from deleteProjectHandler" });
+  }
+}
+
 async function getAllProjects(req, res) {
   try {
     const projects = await listProjects();
@@ -25,4 +37,4 @@ async function getAllProjects(req, res) {
   }
 }
 
-module.exports = { createProjectHandler, getAllProjects };
+module.exports = { createProjectHandler, getAllProjects, deleteProjectHandler };
