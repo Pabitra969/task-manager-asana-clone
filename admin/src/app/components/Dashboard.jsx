@@ -144,7 +144,7 @@ const Dashboard = () => {
 
                       setNewTask("");
                       setAddTask(false);
-                      
+
                     }
                   }}
                   className='bg-transparent outline-none border-none text-white w-1/2'
@@ -188,8 +188,7 @@ const Dashboard = () => {
                 <div className="flex items-center space-x-4 ml-auto pr-10">
 
                   {/* EDIT ICON */}
-                  <div className='hover:cursor-pointer ' onClick={() => startEditing(index, item.title)}
->
+                  <div className='hover:cursor-pointer ' onClick={() => startEditing(index, item.title)}>
                     <svg
                       fill="#646464"
                       height="22"
