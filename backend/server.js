@@ -12,7 +12,10 @@ const adminRoutes = require('./routes/adminRoutes');
 const projectRoutes = require('./routes/projectRoutes');
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: "http://localhost:3000", // your frontend
+    credentials: true,
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

@@ -1,8 +1,20 @@
 "use client"
 import React, { useState, useRef, useEffect } from 'react'
+import { useRouter } from "next/navigation";
 import Navbar from './Navbar'
+import Link from 'next/link';
 
 const Dashboard = () => {
+  const router = useRouter();
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      router.push("/login");
+    }
+  }, []);
+
   const [addTask, setAddTask] = useState(false);
   const [newTask, setNewTask] = useState("");
   const [projects, setProjects] = useState([
@@ -80,8 +92,13 @@ const Dashboard = () => {
         <Navbar/>
         <div className='ml-10 mr-10 mt-5 sm:ml-30 sm:mr-30 sm:mt-5 bg-linear-to-l from-cardBackground to-gradientRight max-h-[75vh] min-h-[75vh] overflow-y-auto custom-scrollbar border rounded-2xl border-[#505051] '>
           
-          <div className='pl-10 text-xl font-bold sticky top-0 z-10 bg-linear-to-l from-cardBackground to-gradientRight h-14 flex items-center'>
-            Your Project
+          <div className='pl-10 text-xl font-bold sticky top-0 z-10 bg-linear-to-l from-cardBackground to-gradientRight h-14 flex items-center gap-5'>
+            <Link href={"#"}>
+              <div className='hover:cursor-pointer text-blue-400'>Your Project</div>
+            </Link>
+            <Link href={'/users'}>
+              <div className='cursor-pointer'>Users</div>
+            </Link>
           </div>
 
 
@@ -203,7 +220,7 @@ const Dashboard = () => {
 
         </div>
       </div>
-      
+
       {deleteIndex !== null && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-[#1c1c1c] p-5 rounded-xl border border-gray-600">

@@ -1,16 +1,19 @@
 "use client"
 import React, { useState, useRef, useEffect } from 'react'
 import Navbar from './Navbar'
+import { getUsers } from '@/services/userServices'
+import Link from 'next/link'
 
 const User = () => {
   const [addTask, setAddTask] = useState(false);
   const [newTask, setNewTask] = useState("");
-  const [projects, setProjects] = useState([
-    { first_name: "Pabitra", last_name: "Ghorai" ,email: "pabitra@example.com" },
-    { first_name: "Mayank", last_name: "Ghorai" ,email: "pabitra@example.com" },
-    { first_name: "Kushal", last_name: "Ghorai" ,email: "pabitra@example.com" },
-    { first_name: "Debjit", last_name: "Ghorai" ,email: "pabitra@example.com" },
-  ]);
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    getUsers().then((data) => {
+      setUsers(data);
+    });
+  }, []);
 
   const [showEditModal, setShowEditModal] = useState(false);
 
@@ -53,7 +56,7 @@ const User = () => {
 
       if (!inputRef.current.parentElement.contains(event.target)) {
         if (newTask.trim() !== "") {
-          setProjects([{ title: newTask }, ...projects]);
+          setUsers([{ title: newTask }, ...users]);
         }
         setNewTask("");
         setAddTask(false);
@@ -67,7 +70,7 @@ const User = () => {
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [addTask, newTask, projects]);
+  }, [addTask, newTask, users]);
 
   const startEditing = (index, title) => {
     setEditIndex(index);
@@ -77,16 +80,16 @@ const User = () => {
 
   const saveEdit = () => {
     if (editText.trim() !== "") {
-      const updated = [...projects];
+      const updated = [...users];
       updated[editIndex].title = editText;
-      setProjects(updated);
+      setUsers(updated);
     }
     setEditIndex(null);
   };
 
   const confirmDelete = () => {
-    const updated = projects.filter((_, i) => i !== deleteIndex);
-    setProjects(updated);
+    const updated = users.filter((_, i) => i !== deleteIndex);
+    setUsers(updated);
     setDeleteIndex(null);
   };
 
@@ -99,8 +102,13 @@ const User = () => {
         <Navbar/>
         <div className='ml-10 mr-10 mt-5 sm:ml-30 sm:mr-30 sm:mt-5 bg-linear-to-l from-cardBackground to-gradientRight max-h-[75vh] min-h-[75vh] overflow-y-auto custom-scrollbar border rounded-2xl border-[#505051] '>
           
-          <div className='pl-10 text-xl font-bold sticky top-0 z-10 bg-linear-to-l from-cardBackground to-gradientRight h-14 flex items-center'>
-            Users
+          <div className='pl-10 text-xl font-bold sticky top-0 z-10 bg-linear-to-l from-cardBackground to-gradientRight h-14 flex items-center gap-5'>
+            <Link href={"/dashboard"}>
+              <div className='hover:cursor-pointer'>Your Project</div>
+            </Link>
+            <Link href={'#'}>
+              <div className='cursor-pointer text-blue-400'>Users</div>
+            </Link>
           </div>
 
           <div>
@@ -119,7 +127,7 @@ const User = () => {
             </div>
 
             {/* Existing tasks list */}
-            {projects.map((item, index) => (
+            {users.map((item, index) => (
               <div 
                 key={index} 
                 className='pl-10 w-full h-12 flex items-center space-x-4 hover:bg-[#46484a] 
@@ -208,163 +216,161 @@ const User = () => {
       )}
 
       {showEditModal && (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-        <div className="bg-[#1c1c1c] p-6 rounded-xl border border-gray-600 w-[350px]">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-[#1c1c1c] p-6 rounded-xl border border-gray-600 w-[350px]">
 
-          <h2 className="text-white text-lg mb-4 font-bold">Edit User</h2>
+            <h2 className="text-white text-lg mb-4 font-bold">Edit User</h2>
 
-          {/* FIRST NAME */}
-          <input 
-            type="text"
-            value={editUser.first_name}
-            onChange={(e) =>
-              setEditUser({ ...editUser, first_name: e.target.value })
-            }
-            placeholder="First Name"
-            className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white"
-          />
+            {/* FIRST NAME */}
+            <input 
+              type="text"
+              value={editUser.first_name}
+              onChange={(e) =>
+                setEditUser({ ...editUser, first_name: e.target.value })
+              }
+              placeholder="First Name"
+              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
+            />
 
-          {/* LAST NAME */}
-          <input 
-            type="text"
-            value={editUser.last_name}
-            onChange={(e) =>
-              setEditUser({ ...editUser, last_name: e.target.value })
-            }
-            placeholder="Last Name"
-            className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white"
-          />
+            {/* LAST NAME */}
+            <input 
+              type="text"
+              value={editUser.last_name}
+              onChange={(e) =>
+                setEditUser({ ...editUser, last_name: e.target.value })
+              }
+              placeholder="Last Name"
+              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
+            />
 
-          {/* EMAIL */}
-          <input 
-            type="email"
-            value={editUser.email}
-            onChange={(e) =>
-              setEditUser({ ...editUser, email: e.target.value })
-            }
-            placeholder="Email"
-            className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white"
-          />
+            {/* EMAIL */}
+            <input 
+              type="email"
+              value={editUser.email}
+              onChange={(e) =>
+                setEditUser({ ...editUser, email: e.target.value })
+              }
+              placeholder="Email"
+              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
+            />
 
-          {/* PASSWORD */}
-          <input 
-            type="password"
-            value={editUser.password}
-            onChange={(e) =>
-              setEditUser({ ...editUser, password: e.target.value })
-            }
-            placeholder="Password"
-            className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white"
-          />
+            {/* PASSWORD */}
+            <input 
+              type="password"
+              value={editUser.password}
+              onChange={(e) =>
+                setEditUser({ ...editUser, password: e.target.value })
+              }
+              placeholder="Password"
+              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
+            />
 
-          {/* BUTTONS */}
-          <div className="flex justify-between mt-4">
-            <button
-              onClick={() => setShowEditModal(false)}
-              className="px-4 py-2 bg-gray-600 rounded hover:bg-gray-500"
-            >
-              Cancel
-            </button>
+            {/* BUTTONS */}
+            <div className="flex justify-between mt-4">
+              <button
+                onClick={() => setShowEditModal(false)}
+                className="px-4 py-2 bg-gray-600 rounded hover:bg-gray-500"
+              >
+                Cancel
+              </button>
 
-            <button
-              onClick={() => {
-                const updated = [...projects];
-                updated[editIndex] = { ...updated[editIndex], ...editUser };
-                setProjects(updated);
+              <button
+                onClick={() => {
+                  const updated = [...users];
+                  updated[editIndex] = { ...updated[editIndex], ...editUser };
+                  setUsers(updated);
 
-                setShowEditModal(false);
-                setEditIndex(null);
-              }}
-              className="px-4 py-2 bg-green-600 rounded hover:bg-green-500"
-            >
-              Update
-            </button>
+                  setShowEditModal(false);
+                  setEditIndex(null);
+                }}
+                className="px-4 py-2 bg-green-600 rounded hover:bg-green-500"
+              >
+                Update
+              </button>
+            </div>
+
           </div>
-
         </div>
-      </div>
-    )}
+      )}
 
 
-    {showAddModal && (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-        <div className="bg-[#1c1c1c] p-6 rounded-xl border border-gray-600 w-[350px]">
+      {showAddModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-[#1c1c1c] p-6 rounded-xl border border-gray-600 w-[350px]">
 
-          <h2 className="text-white text-lg mb-4 font-bold">Add User</h2>
+            <h2 className="text-white text-lg mb-4 font-bold">Add User</h2>
 
-          {/* FIRST NAME */}
-          <input 
-            type="text"
-            value={newUser.first_name}
-            onChange={(e) =>
-              setNewUser({ ...newUser, first_name: e.target.value })
-            }
-            placeholder="First Name"
-            className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white"
-          />
+            {/* FIRST NAME */}
+            <input 
+              type="text"
+              value={newUser.first_name}
+              onChange={(e) =>
+                setNewUser({ ...newUser, first_name: e.target.value })
+              }
+              placeholder="First Name"
+              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
+            />
 
-          {/* LAST NAME */}
-          <input 
-            type="text"
-            value={newUser.last_name}
-            onChange={(e) =>
-              setNewUser({ ...newUser, last_name: e.target.value })
-            }
-            placeholder="Last Name"
-            className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white"
-          />
+            {/* LAST NAME */}
+            <input 
+              type="text"
+              value={newUser.last_name}
+              onChange={(e) =>
+                setNewUser({ ...newUser, last_name: e.target.value })
+              }
+              placeholder="Last Name"
+              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
+            />
 
-          {/* EMAIL */}
-          <input 
-            type="email"
-            value={newUser.email}
-            onChange={(e) =>
-              setNewUser({ ...newUser, email: e.target.value })
-            }
-            placeholder="Email"
-            className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white"
-          />
+            {/* EMAIL */}
+            <input 
+              type="email"
+              value={newUser.email}
+              onChange={(e) =>
+                setNewUser({ ...newUser, email: e.target.value })
+              }
+              placeholder="Email"
+              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
+            />
 
-          {/* PASSWORD */}
-          <input 
-            type="password"
-            value={newUser.password}
-            onChange={(e) =>
-              setNewUser({ ...newUser, password: e.target.value })
-            }
-            placeholder="Password"
-            className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white"
-          />
+            {/* PASSWORD */}
+            <input 
+              type="password"
+              value={newUser.password}
+              onChange={(e) =>
+                setNewUser({ ...newUser, password: e.target.value })
+              }
+              placeholder="Password"
+              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
+            />
 
-          {/* BUTTONS */}
-          <div className="flex justify-between mt-4">
-            <button
-              onClick={() => {
-                setShowAddModal(false);
-                setNewUser({ first_name: "", last_name: "", email: "", password: "" });
-              }}
-              className="px-4 py-2 bg-gray-600 rounded hover:bg-gray-500"
-            >
-              Cancel
-            </button>
+            {/* BUTTONS */}
+            <div className="flex justify-between mt-4">
+              <button
+                onClick={() => {
+                  setShowAddModal(false);
+                  setNewUser({ first_name: "", last_name: "", email: "", password: "" });
+                }}
+                className="px-4 py-2 bg-gray-600 rounded hover:bg-gray-500"
+              >
+                Cancel
+              </button>
 
-            <button
-              onClick={() => {
-                setProjects([newUser, ...projects]);
-                setShowAddModal(false);
-                setNewUser({ first_name: "", last_name: "", email: "", password: "" });
-              }}
-              className="px-4 py-2 bg-green-600 rounded hover:bg-green-500"
-            >
-              Add User
-            </button>
+              <button
+                onClick={() => {
+                  setUsers([newUser, ...users]);
+                  setShowAddModal(false);
+                  setNewUser({ first_name: "", last_name: "", email: "", password: "" });
+                }}
+                className="px-4 py-2 bg-green-600 rounded hover:bg-green-500"
+              >
+                Add User
+              </button>
+            </div>
+
           </div>
-
         </div>
-      </div>
-    )}
-
-
+      )}
 
     </section>
   )
