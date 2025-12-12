@@ -31,4 +31,4 @@ async function listTasksByProjectHandler(req, res) {
     res.status(500).json({ message: 'Server error from listTasksByProjectHandler' });
   }
 }
-module.exports = { createTaskHandler, getTaskHandler };
+module.exports = { createTaskHandler, getTaskHandler, listTasksByProjectHandler };

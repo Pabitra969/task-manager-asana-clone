@@ -16,7 +16,7 @@ async function createProjectHandler(req, res) {
 }
 
 async function deleteProjectHandler(req, res) {
-  const { project_id } = req.body;
+  const { project_id } = req.params;
   if (!project_id) return res.status(400).json({ message: "Project ID is required" });
   try {
     const project = await deleteProject(project_id);
@@ -38,7 +38,8 @@ async function getAllProjects(req, res) {
 }
 
 async function updateProjectHandler(req, res) {
-  const { project_id, name, description, status_id } = req.body;
+  const { project_id } = req.params;
+  const { name, description, status_id } = req.body;
   if(!project_id) return res.status(400).json({ message: "Project ID is required" });
   try {
     const project = await getProjectById(project_id);
