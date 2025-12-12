@@ -12,7 +12,14 @@ const Task = () => {
     { title: "Your task" },
   ]);
 
+  const [editIndex, setEditIndex] = useState(null);
+  const [editText, setEditText] = useState("");
+  const [deleteIndex, setDeleteIndex] = useState(null);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+
   const inputRef = useRef(null);
+  const editRef = useRef(null);
+
 
   // Open input box
   const addTaskHandler = () => {
@@ -42,6 +49,28 @@ const Task = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [addTask, newTask, projects]);
+
+  const startEditing = (index, title) => {
+    setEditIndex(index);
+    setEditText(title);
+    setTimeout(() => editRef.current?.focus(), 50);
+  };
+
+  const saveEdit = () => {
+    if (editText.trim() !== "") {
+      const updated = [...projects];
+      updated[editIndex].title = editText;
+      setProjects(updated);
+    }
+    setEditIndex(null);
+  };
+
+  const confirmDelete = () => {
+    const updated = projects.filter((_, i) => i !== deleteIndex);
+    setProjects(updated);
+    setDeleteIndex(null);
+  };
+
 
   const projectName = "Project Name";
 
@@ -122,13 +151,27 @@ const Task = () => {
                 </div>
 
                 {/* Title */}
-                <p className='hover:cursor-pointer'>{item.title}</p>
+                {editIndex === index ? (
+                  <input
+                    ref={editRef}
+                    value={editText}
+                    onChange={(e) => setEditText(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") saveEdit();
+                    }}
+                    className="bg-transparent outline-none text-white w-full"
+                  />
+                ) : (
+                  <p className='hover:cursor-pointer'>{item.title}</p>
+                )}
+
 
                 {/* RIGHT SIDE ICONS */}
                 <div className="flex items-center space-x-4 ml-auto pr-10">
 
                   {/* EDIT ICON */}
-                  <div className='hover:cursor-pointer '>
+                  <div className='hover:cursor-pointer ' onClick={() => startEditing(index, item.title)}
+>
                     <svg
                       fill="#646464"
                       height="22"
@@ -146,7 +189,8 @@ const Task = () => {
 
 
                   {/* DELETE ICON */}
-                  <div className='hover:cursor-pointer hover:bg-red-600 rounded-xs h-6 w-6 flex items-center justify-center'>
+                  <div className='hover:cursor-pointer hover:bg-red-600 rounded-xs h-6 w-6 flex items-center justify-center' onClick={() => setDeleteIndex(index)}
+                  >
                     <svg width="20px" height="20px" viewBox="0 0 1024 1024" class="icon" version="1.1" fill="#646464" stroke="#646464"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M960 160h-291.2a160 160 0 0 0-313.6 0H64a32 32 0 0 0 0 64h896a32 32 0 0 0 0-64zM512 96a96 96 0 0 1 90.24 64h-180.48A96 96 0 0 1 512 96zM844.16 290.56a32 32 0 0 0-34.88 6.72A32 32 0 0 0 800 320a32 32 0 1 0 64 0 33.6 33.6 0 0 0-9.28-22.72 32 32 0 0 0-10.56-6.72zM832 416a32 32 0 0 0-32 32v96a32 32 0 0 0 64 0v-96a32 32 0 0 0-32-32zM832 640a32 32 0 0 0-32 32v224a32 32 0 0 1-32 32H256a32 32 0 0 1-32-32V320a32 32 0 0 0-64 0v576a96 96 0 0 0 96 96h512a96 96 0 0 0 96-96v-224a32 32 0 0 0-32-32z" fill="#646464"></path><path d="M384 768V352a32 32 0 0 0-64 0v416a32 32 0 0 0 64 0zM544 768V352a32 32 0 0 0-64 0v416a32 32 0 0 0 64 0zM704 768V352a32 32 0 0 0-64 0v416a32 32 0 0 0 64 0z" fill="#646464"></path></g></svg>
                   </div>
                   
@@ -159,6 +203,31 @@ const Task = () => {
 
         </div>
       </div>
+
+      {deleteIndex !== null && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-[#1c1c1c] p-5 rounded-xl border border-gray-600">
+            <p className="text-white mb-4">Are you sure you want to delete this task?</p>
+
+            <div className="flex justify-between">
+              <button 
+                className="px-4 py-2 bg-gray-600 rounded-lg"
+                onClick={() => setDeleteIndex(null)}
+              >
+                Cancel
+              </button>
+
+              <button 
+                className="px-4 py-2 bg-red-600 rounded-lg"
+                onClick={confirmDelete}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
     </section>
   )
 }
