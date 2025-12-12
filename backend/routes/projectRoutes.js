@@ -4,11 +4,13 @@ const router = express.Router();
 const userAuth = require("../middleware/userAuth");
 const adminAuth = require("../middleware/adminAuth");
 
-const { createProjectHandler, getAllProjects, deleteProjectHandler } = require("../controllers/projectController");
+const { createProjectHandler, getAllProjects, deleteProjectHandler, updateProjectHandler } = require("../controllers/projectController");
 
 // Admin creates project
 router.post("/create", userAuth, adminAuth, createProjectHandler);
 router.post("/delete/:project_id", userAuth, adminAuth, deleteProjectHandler);
+router.post("/update/:project_id", userAuth, adminAuth, updateProjectHandler);
+
 
 // Get all projects
 // router.get("/", userAuth, getAllProjects);
