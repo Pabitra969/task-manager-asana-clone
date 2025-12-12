@@ -33,4 +33,10 @@ async function listAllUsers() {
 }
 
 
-module.exports = { createUser, findByEmail, findById, listAllUsers, createUserByAdmin };
+
+async function deleteUserByIds(userIds) {
+  const res = await db.query('DELETE FROM users WHERE user_id = ANY($1::int[]) RETURNING user_id', [userIds]);
+  return res.rows.map(row => row.user_id);
+}
+
+module.exports = { createUser, findByEmail, findById, listAllUsers, createUserByAdmin, deleteUserByIds }; 

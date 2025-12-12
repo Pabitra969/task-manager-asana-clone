@@ -1,4 +1,4 @@
-const { createUser, findByEmail, listAllUsers, createUserByAdmin } = require('../models/userModel');
+const { createUser, findByEmail, listAllUsers, createUserByAdmin, deleteUserByIds } = require('../models/userModel');
 const { hashPassword, comparePassword, signToken } = require('../utils/auth');
 
 async function signup(req, res) {
@@ -64,4 +64,17 @@ async function addUser(req, res) {
   }
 }
 
-module.exports = { signup, login, getAllUsers, addUser, logout };
+async function deleteUsers(req, res) {
+  try {
+    const { user_ids } = req.body;
+    if (!user_ids) {
+      return res.status(400).json({ message: 'Invalid user_ids' });
+    }
+    const deletedUsers = await deleteUserByIds(user_ids);
+    res.status(200).json({ message: 'Users deleted successfully' }, deletedUsers);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Server error from deleteUsers' });
+  }
+}
+module.exports = { signup, login, getAllUsers, addUser, logout, deleteUsers };
