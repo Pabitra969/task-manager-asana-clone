@@ -32,11 +32,13 @@ async function listAllUsers() {
   return r.rows;
 }
 
+async function deleteUserByIds(user_id) {
+  const res = await db.query(
+    'DELETE FROM users WHERE user_id = $1 RETURNING user_id',
+    [user_id]
+  );
 
-
-async function deleteUserByIds(userIds) {
-  const res = await db.query('DELETE FROM users WHERE user_id = ANY($1::int[]) RETURNING user_id', [userIds]);
-  return res.rows.map(row => row.user_id);
+  return res.rows[0]; 
 }
 
 module.exports = { createUser, findByEmail, findById, listAllUsers, createUserByAdmin, deleteUserByIds }; 

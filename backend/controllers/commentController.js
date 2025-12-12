@@ -1,4 +1,4 @@
-const { addComment } = require('../models/commentModel');
+const { addComment, deleteComment, updateComment } = require('../models/commentModel');
 const { createFile } = require('../models/fileModel');
 const { linkFileToTask } = require('../models/taskFileModel');
 
@@ -37,4 +37,31 @@ async function uploadFileAndCommentHandler(req, res) {
   }
 }
 
-module.exports = { addCommentHandler, uploadFileAndCommentHandler };
+async function deleteCommentHandler(req, res) {
+  try {
+    const { comment_id } = req.params;
+    if(!comment_id) return res.status(400).json({ message: 'No comment_id provided' });
+    const deletedComment = await deleteComment(comment_id);
+    if (!deletedComment) return res.status(404).json({ message: 'Comment not found' });
+    res.json({ message: 'Comment deleted successfully' });  
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error from deleteCommentHandler' });
+  }
+}
+
+async function updateCommentHandler(req, res) {
+  try {
+    const { comment_id } = req.params;
+    if(!comment_id) return res.status(400).json({ message: 'No comment_id provided' });
+    const { comment_text } = req.body;  
+    if(!comment_text) return res.status(400).json({ message: 'No comment_text provided' });
+    const updatedComment = await updateComment(comment_id, comment_text);
+    res.json(updatedComment);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: 'Server error from updateCommentHandler' });
+  }
+}
+
+module.exports = { addCommentHandler, uploadFileAndCommentHandler, deleteCommentHandler, updateCommentHandler };

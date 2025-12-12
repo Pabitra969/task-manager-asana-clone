@@ -8,4 +8,20 @@ async function addComment({ task_id, user_id, comment_text, file_id=null }) {
   return r.rows[0];
 }
 
-module.exports = { addComment };
+async function updateComment({ comment_id, comment_text }) {
+  const r = await db.query(
+    `UPDATE comments SET comment_text=$1 WHERE comment_id=$2 RETURNING *`,
+    [comment_text, comment_id]
+  );
+  return r.rows[0];
+}
+
+async function deleteComment({comment_id}) {
+  const r = await db.query(
+    `DELETE FROM comments WHERE comment_id=$1 RETURNING *`,
+    [comment_id]
+  );
+  return r.rows[0];
+}
+
+module.exports = { addComment, updateComment, deleteComment};
