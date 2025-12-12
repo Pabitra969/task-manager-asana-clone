@@ -1,4 +1,4 @@
-const { createProject, listProjects } = require('../models/projectModel');
+const { createProject, listProjects, deleteProject, getProjectById, updateProject} = require('../models/projectModel');
 
 async function createProjectHandler(req, res) {
   try {
