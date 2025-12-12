@@ -32,6 +32,13 @@ async function login(req, res) {
   }
 }
 
+async function logout(req, res) {
+  const cookies = req.cookies;
+  if (!cookies?.jwt) return res.sendStatus(204);
+  res.clearCookie('jwt', { httpOnly: true, sameSite: 'none', secure: true });
+  res.status(200).json({ message: 'Logout Successful' });
+}
+
 async function getAllUsers(req, res) {
   try {
     const projects = await listAllUsers();
@@ -57,4 +64,4 @@ async function addUser(req, res) {
   }
 }
 
-module.exports = { signup, login, getAllUsers, addUser };
+module.exports = { signup, login, getAllUsers, addUser, logout };

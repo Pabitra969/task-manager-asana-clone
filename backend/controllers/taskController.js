@@ -31,4 +31,32 @@ async function listTasksByProjectHandler(req, res) {
     res.status(500).json({ message: 'Server error from listTasksByProjectHandler' });
   }
 }
-module.exports = { createTaskHandler, getTaskHandler, listTasksByProjectHandler };
+
+async function updateTaskHandler(req, res) {
+  const { id } = req.params;
+  if(!id) return res.status(400).json({ message: 'Task ID is required' });
+  try {
+    const task = await getTaskById(id);
+    if(!task) return res.status(404).json({ message: 'Task not found' });
+    const updatedTask = await task.update(req.body);
+    res.json(updatedTask);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: 'Server error from updateTaskHandler' });
+  }
+}
+
+async function deleteTaskHandler(req, res) {  
+  const { id } = req.params;
+  if(!id) return res.status(400).json({ message: 'Task ID is required' });
+  try {
+    const task = await getTaskById(id);
+    if(!task) return res.status(404).json({ message: 'Task not found' });
+    await task.destroy();
+    res.json({ message: 'Task deleted' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error from deleteTaskHandler' });
+  }
+}
+module.exports = { createTaskHandler, getTaskHandler, listTasksByProjectHandler, updateTaskHandler, deleteTaskHandler};
