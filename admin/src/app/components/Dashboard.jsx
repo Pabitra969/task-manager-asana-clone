@@ -144,6 +144,7 @@ const Dashboard = () => {
 
                       setNewTask("");
                       setAddTask(false);
+                      
                     }
                   }}
                   className='bg-transparent outline-none border-none text-white w-1/2'

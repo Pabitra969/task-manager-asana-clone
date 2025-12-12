@@ -18,3 +18,4 @@ export const deleteUser = (id) =>
   apiClient(`admin/deleteUser/${id}`, {
     method: "POST",
   });
+

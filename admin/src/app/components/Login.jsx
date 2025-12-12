@@ -38,12 +38,14 @@ const Login = () => {
   };
 
   return (
-    <section>
+    <section className="h-screen bg-linear-to-tr from-gradientLeft to-gradientRight">
       <div className='container-custom mx-auto'>
+        <div className="pt-10">
+          <img src="logo.png" alt="Your Company" className="mx-auto h-10 w-auto" />
+        </div>
         <div className="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
 
           <div className="sm:mx-auto sm:w-full sm:max-w-sm">
-            <img src="logo.png" alt="Your Company" className="mx-auto h-10 w-auto" />
             <h2 className="mt-10 text-center text-2xl/9 font-bold tracking-tight text-white">
               Sign in to your account
             </h2>
