@@ -3,13 +3,13 @@ import React, { useState, useRef, useEffect } from 'react'
 import { useRouter } from "next/navigation";
 import Navbar from './Navbar'
 import Link from 'next/link';
+import { getAdminDashboard } from '@/services/adminServices';
 
 const Dashboard = () => {
   const router = useRouter();
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-
     if (!token) {
       router.push("/login");
     }
@@ -17,20 +17,29 @@ const Dashboard = () => {
 
   const [addTask, setAddTask] = useState(false);
   const [newTask, setNewTask] = useState("");
-  const [projects, setProjects] = useState([
-    { title: "Your task" },
-    { title: "Your task" },
-    { title: "Your task" },
-    { title: "Your task" },
-  ]);
+  const [projects, setProjects] = useState([]);
+  const [statuses, setstatuses] = useState([])
 
   const [editIndex, setEditIndex] = useState(null);
   const [editText, setEditText] = useState("");
   const [deleteIndex, setDeleteIndex] = useState(null);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const inputRef = useRef(null);
   const editRef = useRef(null);
+
+
+  //fetch the projects
+  useEffect(() => {
+    getAdminDashboard().then((data) => {
+      setProjects(data.projects);
+      setstatuses(data.statuses);
+    });
+  }, []);
+
+  //update the project title
+  const updateProjectHandle = (id, name) => {
+    setProjects(projects)
+  }
 
 
   // Open input box
@@ -46,7 +55,7 @@ const Dashboard = () => {
 
       if (!inputRef.current.parentElement.contains(event.target)) {
         if (newTask.trim() !== "") {
-          setProjects([{ title: newTask }, ...projects]);
+          setProjects([{ name: newTask }, ...projects]);
         }
         setNewTask("");
         setAddTask(false);
@@ -62,16 +71,16 @@ const Dashboard = () => {
     };
   }, [addTask, newTask, projects]);
 
-  const startEditing = (index, title) => {
+  const startEditing = (index, name) => {
     setEditIndex(index);
-    setEditText(title);
+    setEditText(name);
     setTimeout(() => editRef.current?.focus(), 50);
   };
 
   const saveEdit = () => {
     if (editText.trim() !== "") {
       const updated = [...projects];
-      updated[editIndex].title = editText;
+      updated[editIndex].name = editText;
       setProjects(updated);
     }
     setEditIndex(null);
@@ -139,7 +148,7 @@ const Dashboard = () => {
                       e.preventDefault();
 
                       if (newTask.trim() !== "") {
-                        setProjects([{ title: newTask }, ...projects]); // add to front
+                        setProjects([{ name: newTask }, ...projects]); // add to front
                       }
 
                       setNewTask("");
@@ -180,7 +189,7 @@ const Dashboard = () => {
                     className="bg-transparent outline-none text-white w-full"
                   />
                 ) : (
-                  <p className='hover:cursor-pointer'>{item.title}</p>
+                  <p className='hover:cursor-pointer'>{item.name}</p>
                 )}
 
 
@@ -188,7 +197,7 @@ const Dashboard = () => {
                 <div className="flex items-center space-x-4 ml-auto pr-10">
 
                   {/* EDIT ICON */}
-                  <div className='hover:cursor-pointer ' onClick={() => startEditing(index, item.title)}>
+                  <div className='hover:cursor-pointer ' onClick={() => startEditing(index, item.name)}>
                     <svg
                       fill="#646464"
                       height="22"

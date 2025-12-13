@@ -24,8 +24,13 @@ export const updateUser = (id, data) => {
 
 
 export const deleteUser = (id) => {
-  return apiClient(`admin/deleteUsers/`, {
+  return apiClient(`admin/deleteUsers`, {
     method: "POST",
     body: { user_ids: [id] }
   });
+};
+
+
+export const getAdminDashboard = () => {
+  return apiClient("admin/dashboard");
 };
