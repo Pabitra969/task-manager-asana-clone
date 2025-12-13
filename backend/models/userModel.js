@@ -32,13 +32,38 @@ async function listAllUsers() {
   return r.rows;
 }
 
-async function deleteUserByIds(user_id) {
+async function deleteUserByIds(user_ids) {
   const res = await db.query(
-    'DELETE FROM users WHERE user_id = $1 RETURNING user_id',
-    [user_id]
+    'DELETE FROM users WHERE user_id = ANY($1) RETURNING user_id',
+    [user_ids]
   );
 
-  return res.rows[0]; 
+  return res.rows;
 }
 
-module.exports = { createUser, findByEmail, findById, listAllUsers, createUserByAdmin, deleteUserByIds }; 
+
+async function updateUserById(user_id, { email, first_name, last_name, role="user", password_hash=null }) {
+  if(password_hash) {
+    const res = await db.query(
+      `UPDATE users 
+      SET email = $1, first_name = $2, last_name = $3, role = $4, password_hash = $5
+      WHERE user_id = $6
+      RETURNING *`,
+      [email, first_name, last_name, role, password_hash, user_id]
+    );
+    return res.rows[0];
+  }
+
+  const res = await db.query(
+    `UPDATE users 
+     SET email = $1, first_name = $2, last_name = $3, role = $4
+     WHERE user_id = $5
+     RETURNING *`,
+    [email, first_name, last_name, role, user_id]
+  );
+
+  return res.rows[0];
+}
+
+
+module.exports = { createUser, findByEmail, findById, listAllUsers, createUserByAdmin, deleteUserByIds, updateUserById };

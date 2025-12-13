@@ -1,12 +1,10 @@
 "use client"
 import React, { useState, useRef, useEffect } from 'react'
 import Navbar from './Navbar'
-import { getUsers } from '@/services/userServices'
+import { createUser, getUsers, deleteUser, updateUser} from '@/services/adminServices'
 import Link from 'next/link'
 
 const User = () => {
-  const [addTask, setAddTask] = useState(false);
-  const [newTask, setNewTask] = useState("");
   const [users, setUsers] = useState([]);
 
   useEffect(() => {
@@ -35,66 +33,37 @@ const User = () => {
 
 
   const [editIndex, setEditIndex] = useState(null);
-  const [editText, setEditText] = useState("");
   const [deleteIndex, setDeleteIndex] = useState(null);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const inputRef = useRef(null);
-  const editRef = useRef(null);
 
-
-  // Open input box
-  const addTaskHandler = () => {
-    setAddTask(true);
+  const addUserHandler = (newUser) => {
+    createUser(newUser).then((data) => {
+      setUsers([data.user, ...users]);
+      setShowAddModal(false);
+    });
     setTimeout(() => inputRef.current?.focus(), 50);
   };
 
-  // Handle click outside
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (!inputRef.current) return;
-
-      if (!inputRef.current.parentElement.contains(event.target)) {
-        if (newTask.trim() !== "") {
-          setUsers([{ title: newTask }, ...users]);
-        }
-        setNewTask("");
-        setAddTask(false);
-      }
-    };
-
-    if (addTask) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [addTask, newTask, users]);
-
-  const startEditing = (index, title) => {
-    setEditIndex(index);
-    setEditText(title);
-    setTimeout(() => editRef.current?.focus(), 50);
-  };
-
-  const saveEdit = () => {
-    if (editText.trim() !== "") {
-      const updated = [...users];
-      updated[editIndex].title = editText;
-      setUsers(updated);
-    }
-    setEditIndex(null);
-  };
 
   const confirmDelete = () => {
-    const updated = users.filter((_, i) => i !== deleteIndex);
-    setUsers(updated);
-    setDeleteIndex(null);
+    deleteUser(users[deleteIndex].user_id).then(() => {
+      const updated = users.filter((_, i) => i !== deleteIndex);
+      setUsers(updated);
+      setDeleteIndex(null);
+    });
   };
 
+  const updateUserHandler = (id, user) => {
+  updateUser(id, user).then((data) => {
+    const updatedUsers = users.map((u) =>
+      u.user_id === id ? data.user : u
+    );
 
-  const projectName = "Project Name";
+    setUsers(updatedUsers);
+    setShowEditModal(false);
+  });
+};
 
   return (
     <section className='bg-linear-to-tr from-gradientLeft to-gradientRight min-h-screen'>
@@ -104,7 +73,7 @@ const User = () => {
           
           <div className='pl-10 text-xl font-bold sticky top-0 z-10 bg-linear-to-l from-cardBackground to-gradientRight h-14 flex items-center gap-5'>
             <Link href={"/dashboard"}>
-              <div className='hover:cursor-pointer'>Your Project</div>
+              <div className='hover:cursor-pointer'>Your Projects</div>
             </Link>
             <Link href={'#'}>
               <div className='cursor-pointer text-blue-400'>Users</div>
@@ -178,7 +147,7 @@ const User = () => {
                   {/* DELETE ICON */}
                   <div className='hover:cursor-pointer hover:bg-red-600 rounded-xs h-6 w-6 flex items-center justify-center' onClick={() => setDeleteIndex(index)}
                   >
-                    <svg width="20px" height="20px" viewBox="0 0 1024 1024" class="icon" version="1.1" fill="#646464" stroke="#646464"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M960 160h-291.2a160 160 0 0 0-313.6 0H64a32 32 0 0 0 0 64h896a32 32 0 0 0 0-64zM512 96a96 96 0 0 1 90.24 64h-180.48A96 96 0 0 1 512 96zM844.16 290.56a32 32 0 0 0-34.88 6.72A32 32 0 0 0 800 320a32 32 0 1 0 64 0 33.6 33.6 0 0 0-9.28-22.72 32 32 0 0 0-10.56-6.72zM832 416a32 32 0 0 0-32 32v96a32 32 0 0 0 64 0v-96a32 32 0 0 0-32-32zM832 640a32 32 0 0 0-32 32v224a32 32 0 0 1-32 32H256a32 32 0 0 1-32-32V320a32 32 0 0 0-64 0v576a96 96 0 0 0 96 96h512a96 96 0 0 0 96-96v-224a32 32 0 0 0-32-32z" fill="#646464"></path><path d="M384 768V352a32 32 0 0 0-64 0v416a32 32 0 0 0 64 0zM544 768V352a32 32 0 0 0-64 0v416a32 32 0 0 0 64 0zM704 768V352a32 32 0 0 0-64 0v416a32 32 0 0 0 64 0z" fill="#646464"></path></g></svg>
+                    <svg width="20px" height="20px" viewBox="0 0 1024 1024" class="icon" version="1.1" fill="#646464" stroke="#646464"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M960 160h-291.2a160 160 0 0 0-313.6 0H64a32 32 0 0 0 0 64h896a32 32 0 0 0 0-64zM512 96a96 96 0 0 1 90.24 64h-180.48A96 96 0 0 1 512 96zM844.16 290.56a32 32 0 0 0-34.88 6.72A32 32 0 0 0 800 320a32 32 0 1 0 64 0 33.6 33.6 0 0 0-9.28-22.72 32 32 0 0 0-10.56-6.72zM832 416a32 32 0 0 0-32 32v96a32 32 0 0 0 64 0v-96a32 32 0 0 0-32-32zM832 640a32 32 0 0 0-32 32v224a32 32 0 0 1-32 32H256a32 32 0 0 1-32-32V320a32 32 0 0 0-64 0v576a96 96 0 0 0 96 96h512a96 96 0 0 0 96-96v-224a32 32 0 0 0-32-32z" fill="#646464"></path><path d="M384 768V352a32 32 0 0 0-64 0v416a32 32 0 0 0 64 0zM544 768V352a32 32 0 0 0-64 0v416a32 32 0 0 0 64 0zM704 768V352a32 32 0 0 0-64 0v416a32 32 0 0 0 64 0z" fill="#646464"></path></g></svg>
                   </div>
                   
                 </div>
@@ -277,9 +246,7 @@ const User = () => {
               <button
                 onClick={() => {
                   const updated = [...users];
-                  updated[editIndex] = { ...updated[editIndex], ...editUser };
-                  setUsers(updated);
-
+                  updateUserHandler(users[editIndex].user_id, editUser);
                   setShowEditModal(false);
                   setEditIndex(null);
                 }}
@@ -301,47 +268,51 @@ const User = () => {
             <h2 className="text-white text-lg mb-4 font-bold">Add User</h2>
 
             {/* FIRST NAME */}
-            <input 
+            <input
               type="text"
               value={newUser.first_name}
               onChange={(e) =>
                 setNewUser({ ...newUser, first_name: e.target.value })
               }
+              required
               placeholder="First Name"
-              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
+              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none"
             />
 
             {/* LAST NAME */}
-            <input 
+            <input
               type="text"
               value={newUser.last_name}
               onChange={(e) =>
                 setNewUser({ ...newUser, last_name: e.target.value })
               }
+              required
               placeholder="Last Name"
-              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
+              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none"
             />
 
             {/* EMAIL */}
-            <input 
+            <input
               type="email"
               value={newUser.email}
               onChange={(e) =>
                 setNewUser({ ...newUser, email: e.target.value })
               }
+              required
               placeholder="Email"
-              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
+              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none"
             />
 
             {/* PASSWORD */}
-            <input 
+            <input
               type="password"
               value={newUser.password}
               onChange={(e) =>
                 setNewUser({ ...newUser, password: e.target.value })
               }
+              required
               placeholder="Password"
-              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
+              className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none"
             />
 
             {/* BUTTONS */}
@@ -349,7 +320,12 @@ const User = () => {
               <button
                 onClick={() => {
                   setShowAddModal(false);
-                  setNewUser({ first_name: "", last_name: "", email: "", password: "" });
+                  setNewUser({
+                    first_name: "",
+                    last_name: "",
+                    email: "",
+                    password: "",
+                  });
                 }}
                 className="px-4 py-2 bg-gray-600 rounded hover:bg-gray-500"
               >
@@ -358,9 +334,31 @@ const User = () => {
 
               <button
                 onClick={() => {
-                  setUsers([newUser, ...users]);
+                  if (
+                    !newUser.first_name ||
+                    !newUser.last_name ||
+                    !newUser.email ||
+                    !newUser.password
+                  ) {
+                    alert("All fields are required!");
+                    return;
+                  }
+                  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                  if (!emailRegex.test(newUser.email)) {
+                    alert("Please enter a valid email address!");
+                    return;
+                  }
+
+                  // IF VALID → Proceed
+                  addUserHandler(newUser);
                   setShowAddModal(false);
-                  setNewUser({ first_name: "", last_name: "", email: "", password: "" });
+                  setNewUser({
+                    first_name: "",
+                    last_name: "",
+                    email: "",
+                    password: "",
+                  });
                 }}
                 className="px-4 py-2 bg-green-600 rounded hover:bg-green-500"
               >

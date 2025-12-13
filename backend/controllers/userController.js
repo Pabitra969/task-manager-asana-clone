@@ -1,4 +1,4 @@
-const { createUser, findByEmail, listAllUsers, createUserByAdmin, deleteUserByIds } = require('../models/userModel');
+const { createUser, findByEmail, listAllUsers, createUserByAdmin, deleteUserByIds, updateUserById } = require('../models/userModel');
 const { hashPassword, comparePassword, signToken } = require('../utils/auth');
 
 async function signup(req, res) {
@@ -60,7 +60,8 @@ async function addUser(req, res) {
     const token = signToken({ user_id: user.user_id });
     res.json({ user: { user_id: user.user_id, email: user.email, first_name, last_name, role: user.role }, token });
   } catch (error) {
-    
+    console.error(error);
+    res.status(500).json({ message: 'Server error from addUser' });
   }
 }
 
@@ -71,10 +72,37 @@ async function deleteUsers(req, res) {
       return res.status(400).json({ message: 'Invalid user_ids' });
     }
     const deletedUsers = await deleteUserByIds(user_ids);
-    res.status(200).json({ message: 'Users deleted successfully' }, deletedUsers);
+    res.status(200).json({ message: 'Users deleted successfully', deletedUsers });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: 'Server error from deleteUsers' });
   }
 }
-module.exports = { signup, login, getAllUsers, addUser, logout, deleteUsers };
+
+async function updateUsers(req, res) {
+  try {
+    const { user_id, email, first_name, last_name, password } = req.body;
+    if (!user_id) {
+      return res.status(400).json({ message: 'User ID is required' });
+    }
+
+    let password_hash;
+    if (password) {
+      password_hash = await hashPassword(password);
+    }
+
+    const updatedUser = await updateUserById(user_id, { email, first_name, last_name, password_hash });
+
+    if (!updatedUser) {
+      return res.status(404).json({ message: 'User not found'});
+    }
+
+    return res.status(200).json({ message: 'User updated successfully', user: updatedUser });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Server error from updateUsers' });
+  }
+}
+
+
+module.exports = { signup, login, getAllUsers, addUser, logout, deleteUsers, updateUsers }; 
