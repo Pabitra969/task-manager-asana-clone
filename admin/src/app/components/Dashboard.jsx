@@ -3,7 +3,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import { useRouter } from "next/navigation";
 import Navbar from './Navbar'
 import Link from 'next/link';
-import { getAdminDashboard, addProject } from '@/services/adminServices';
+import { getAdminDashboard, addProject, updateProject, deleteProject } from '@/services/adminServices';
 
 const Dashboard = () => {
   const router = useRouter();
@@ -33,7 +33,10 @@ const Dashboard = () => {
     getAdminDashboard().then((data) => {
       setProjects(data.projects);
       setstatuses(data.statuses);
+      console.log(data.projects);
     });
+
+    
   }, []);
 
   // update the project title
@@ -87,12 +90,15 @@ const Dashboard = () => {
       const updated = [...projects];
       updated[editIndex].name = editText;
       setProjects(updated);
+      updateProject(updated[editIndex].project_id, updated[editIndex])
     }
     setEditIndex(null);
+    setEditText("");
   };
 
   const confirmDelete = () => {
     const updated = projects.filter((_, i) => i !== deleteIndex);
+    deleteProject(projects[deleteIndex].project_id);
     setProjects(updated);
     setDeleteIndex(null);
   };

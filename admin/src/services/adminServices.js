@@ -43,7 +43,7 @@ export const updateProject = (id, data) => {
   console.log(id);
 
   return apiClient(`projects/update/${id}`, {
-    method: "PUT",
+    method: "POST",
     body: {project_id : id, ...data}
   });
 };

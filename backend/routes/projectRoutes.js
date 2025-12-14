@@ -8,7 +8,7 @@ const { createProjectHandler, getAllProjects, deleteProjectHandler, updateProjec
 
 // Admin creates project
 router.post("/create", userAuth, adminAuth, createProjectHandler);
-router.post("/delete/:project_id", userAuth, adminAuth, deleteProjectHandler);
+router.delete("/delete/:project_id", userAuth, adminAuth, deleteProjectHandler);
 router.post("/update/:project_id", userAuth, adminAuth, updateProjectHandler);
 
 

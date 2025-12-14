@@ -39,7 +39,11 @@ async function getAllProjects(req, res) {
 
 async function updateProjectHandler(req, res) {
   const { project_id } = req.params;
+  console.log(project_id);
   const { name, description="", status_id="1" } = req.body;
+  console.log("name of the project", name);
+  console.log("description of the project", description);
+  console.log("status_id of the project", status_id);
   if(!project_id) return res.status(400).json({ message: "Project ID is required" });
   try {
     const project = await getProjectById(project_id);
