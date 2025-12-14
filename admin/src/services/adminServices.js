@@ -12,13 +12,9 @@ export const createUser = (data) => {
 };
 
 export const updateUser = (id, data) => {
-  data = {
-    user_id: id,
-    ...data
-  }
-  return apiClient(`admin/updateUsers`, {
-    method: "POST",
-    body: data
+  return apiClient(`admin/updateUser/${id}`, {
+    method: "PUT",
+    body: data,
   });
 }
 
@@ -33,4 +29,28 @@ export const deleteUser = (id) => {
 
 export const getAdminDashboard = () => {
   return apiClient("admin/dashboard");
+};
+
+export const addProject = (data) => {
+  return apiClient("projects/create", {
+    method: "POST",
+    body: data,
+  });
+};
+
+export const updateProject = (id, data) => {
+  console.log(data);
+  console.log(id);
+
+  return apiClient(`projects/update/${id}`, {
+    method: "PUT",
+    body: {project_id : id, ...data}
+  });
+};
+
+export const deleteProject = (id) => {
+  return apiClient(`projects/delete/${id}`, {
+    method: "DELETE",
+    body: {project_id: id}
+  });
 };

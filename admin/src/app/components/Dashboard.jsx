@@ -3,7 +3,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import { useRouter } from "next/navigation";
 import Navbar from './Navbar'
 import Link from 'next/link';
-import { getAdminDashboard } from '@/services/adminServices';
+import { getAdminDashboard, addProject } from '@/services/adminServices';
 
 const Dashboard = () => {
   const router = useRouter();
@@ -36,11 +36,15 @@ const Dashboard = () => {
     });
   }, []);
 
-  //update the project title
+  // update the project title
   const updateProjectHandle = (id, name) => {
     setProjects(projects)
   }
 
+  // add project
+  const addProjectHandler = (newTask) => {
+    addProject(newTask)
+  }
 
   // Open input box
   const addTaskHandler = () => {
@@ -56,6 +60,7 @@ const Dashboard = () => {
       if (!inputRef.current.parentElement.contains(event.target)) {
         if (newTask.trim() !== "") {
           setProjects([{ name: newTask }, ...projects]);
+          addProjectHandler({ name: newTask });
         }
         setNewTask("");
         setAddTask(false);
@@ -148,12 +153,13 @@ const Dashboard = () => {
                       e.preventDefault();
 
                       if (newTask.trim() !== "") {
-                        setProjects([{ name: newTask }, ...projects]); // add to front
+                        setProjects([{ name: newTask }, ...projects]);
+                        addProjectHandler({name: newTask}); // add to front
                       }
 
                       setNewTask("");
                       setAddTask(false);
-
+                      
                     }
                   }}
                   className='bg-transparent outline-none border-none text-white w-1/2'
