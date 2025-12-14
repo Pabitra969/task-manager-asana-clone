@@ -1,9 +1,24 @@
 const { createTask, getTaskById, listTasksByProject } = require('../models/taskModel');
 
-async function createTaskHandler(req, res) {
+async function modifyTaskHandler(req, res) {
   try {
     const { title, description, project_id, assigned_user_id, status_id, due_date } = req.body;
     const task = await createTask({ title, description, project_id, assigned_user_id, status_id, due_date });
+    res.json(task);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error from createTaskHandler' });
+  }
+}
+
+async function createTaskHandler(req, res) {
+  try {
+    const project_id = req.params.project_id;
+    console.log("Project ID from createTaskHandler:", project_id)
+    if(!project_id) return res.status(400).json({ message: 'Project ID is required to add the task' });
+    const {title} = req.body;
+    if(!title) return res.status(400).json({ message: 'Title is required to add the task' });
+    const task = await createTask({title, project_id});
     res.json(task);
   } catch (err) {
     console.error(err);

@@ -1,8 +1,11 @@
 "use client"
 import React, { useState, useRef, useEffect } from 'react'
 import Navbar from './Navbar'
+import { useRouter } from "next/navigation";
+import { getTasksByProject, addTaskByProjectId, deleteTaskByProjectId} from '@/services/adminServices';
 
-const Task = ({projectId}) => {
+
+const Task = ({ projectId}) => {
 
   console.log("project id in Task.jsx", projectId);
 
@@ -17,6 +20,14 @@ const Task = ({projectId}) => {
 
   const inputRef = useRef(null);
   const editRef = useRef(null);
+
+  // fetch the task at the loading of the project
+  useEffect(() => {
+    getTasksByProject(projectId).then((data) => {
+      setProjects(data);
+    });
+  }, [])
+  
 
 
   // Open input box
@@ -33,6 +44,7 @@ const Task = ({projectId}) => {
       if (!inputRef.current.parentElement.contains(event.target)) {
         if (newTask.trim() !== "") {
           setProjects([{ title: newTask }, ...projects]);
+          addTaskByProjectId({title:newTask }, projectId);
         }
         setNewTask("");
         setAddTask(false);
@@ -121,6 +133,7 @@ const Task = ({projectId}) => {
 
                       if (newTask.trim() !== "") {
                         setProjects([{ title: newTask }, ...projects]); // add to front
+                        addTaskByProjectId({title:newTask }, projectId);
                       }
 
                       setNewTask("");
@@ -134,9 +147,9 @@ const Task = ({projectId}) => {
             )}
 
             {/* Existing tasks list */}
-            {projects.map((item, index) => (
+            {projects.map((item) => (
               <div 
-                key={index} 
+                key={item.task_id} 
                 className='pl-10 w-full h-12 flex items-center space-x-4 hover:bg-[#46484a] transition-all duration-300 border-[0.5px] border-t-0 border-l-0 border-r-0 border-[#646464]'
               >
                 {/* Checkbox */}
@@ -147,7 +160,7 @@ const Task = ({projectId}) => {
                 </div>
 
                 {/* Title */}
-                {editIndex === index ? (
+                {editIndex === item.task_id ? (
                   <input
                     ref={editRef}
                     value={editText}

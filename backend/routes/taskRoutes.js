@@ -5,7 +5,7 @@ const { createTaskHandler, getTaskHandler } = require('../controllers/taskContro
 const { listTasksByProjectHandler, updateTaskHandler, deleteTaskHandler} = require('../controllers/taskController');
 const adminAuth = require('../middleware/adminAuth');
 
-router.post('/', userAuth, createTaskHandler);
+router.post('/:project_id/create', userAuth, createTaskHandler);
 router.get('/:id', userAuth, getTaskHandler);
 router.get('/:project_id/tasks', userAuth, listTasksByProjectHandler);
 router.post('/update/:id', userAuth, adminAuth, updateTaskHandler );
