@@ -65,3 +65,7 @@ export const addTaskByProjectId = (data, id) => {
     body: data,
   });
 };
+
+export const getProjectById = (id) => {
+  return apiClient(`projects/${id}`);
+};

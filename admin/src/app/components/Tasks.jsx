@@ -2,7 +2,8 @@
 import React, { useState, useRef, useEffect } from 'react'
 import Navbar from './Navbar'
 import { useRouter } from "next/navigation";
-import { getTasksByProject, addTaskByProjectId, deleteTaskByProjectId} from '@/services/adminServices';
+import { getTasksByProject, addTaskByProjectId, deleteTaskByProjectId, getProjectById} from '@/services/adminServices';
+import Link from 'next/link';
 
 
 const Task = ({ projectId}) => {
@@ -16,7 +17,7 @@ const Task = ({ projectId}) => {
   const [editIndex, setEditIndex] = useState(null);
   const [editText, setEditText] = useState("");
   const [deleteIndex, setDeleteIndex] = useState(null);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [projectName, setProjectName] = useState("");
 
   const inputRef = useRef(null);
   const editRef = useRef(null);
@@ -28,9 +29,12 @@ const Task = ({ projectId}) => {
     });
   }, [])
   
-
-
-  // Open input box
+  useEffect(() => {
+    getProjectById(projectId).then((data) => {
+      setProjectName(data.name);
+    });
+  }, [])
+  
   const addTaskHandler = () => {
     setAddTask(true);
     setTimeout(() => inputRef.current?.focus(), 50);
@@ -82,16 +86,17 @@ const Task = ({ projectId}) => {
   };
 
 
-  const projectName = "Project Name";
-
   return (
     <section className='bg-linear-to-tr from-gradientLeft to-gradientRight min-h-screen'>
       <div className='container-custom mx-auto'>
         <Navbar/>
         <div className='ml-10 mr-10 mt-5 sm:ml-30 sm:mr-30 sm:mt-5 bg-linear-to-l from-cardBackground to-gradientRight max-h-[75vh] min-h-[75vh] overflow-y-auto custom-scrollbar border rounded-2xl border-[#505051] '>
           
-          <div className='pl-10 text-xl font-bold sticky top-0 z-10 bg-linear-to-l from-cardBackground to-gradientRight h-14 flex items-center'>
-            {projectName}
+          <div className='pl-10 text-xl font-bold sticky top-0 z-10 bg-linear-to-l from-cardBackground to-gradientRight h-14 flex items-center gap-5'>
+            <p className='text-blue-400 hover:cursor-pointer'>{projectName}</p>
+            <Link href={"/dashboard"}>
+              <div className='hover:cursor-pointer'>All Project</div>
+            </Link>
           </div>
 
 

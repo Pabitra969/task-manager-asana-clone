@@ -56,4 +56,17 @@ async function updateProjectHandler(req, res) {
   }
 }
 
-module.exports = { createProjectHandler, getAllProjects, deleteProjectHandler, updateProjectHandler };
+async function getProjectByIdHandler(req, res) {
+  const { project_id } = req.params;
+  if(!project_id) return res.status(400).json({ message: "Project ID is required to fetch project" });
+  try {
+    const project = await getProjectById(project_id);
+    if(!project) return res.status(404).json({ message: "Project not found" });
+    res.json(project);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: "Server error from getProjectByIdHandler" });
+  }
+}
+
+module.exports = { createProjectHandler, getAllProjects, deleteProjectHandler, updateProjectHandler, getProjectByIdHandler };
