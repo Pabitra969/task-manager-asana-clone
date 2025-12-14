@@ -5,7 +5,7 @@ import Navbar from './Navbar'
 import Link from 'next/link';
 import { getAdminDashboard, addProject, updateProject, deleteProject } from '@/services/adminServices';
 
-const Dashboard = () => {
+const Dashboard = ({params}) => {
   const router = useRouter();
 
   useEffect(() => {
@@ -102,6 +102,11 @@ const Dashboard = () => {
     setProjects(updated);
     setDeleteIndex(null);
   };
+
+  // move to the task for ecah project
+  const moveToTasksHandler = () => {
+    router.push("/tasks");
+  }
 
 
   const projectName = "Project Name";
@@ -201,7 +206,9 @@ const Dashboard = () => {
                     className="bg-transparent outline-none text-white w-full"
                   />
                 ) : (
-                  <p className='hover:cursor-pointer'>{item.name}</p>
+                  <Link href={`/dashboard/${item.project_id}/tasks`}>
+                    <p className='hover:cursor-pointer' onClick={moveToTasksHandler}>{item.name}</p>
+                  </Link>
                 )}
 
 
