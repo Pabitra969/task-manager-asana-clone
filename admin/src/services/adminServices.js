@@ -94,3 +94,28 @@ export const addAssignee = (data, id) => {
     body: data,
   });
 };
+
+export const getCommentsByTaskId = (id) => {
+  return apiClient(`comments/${id}`);
+};
+
+export const addCommentByTaskId = (data) => {
+  return apiClient("comments/add", {
+    method: "POST",
+    body: data,
+  });
+};
+
+export const uploadFileAndComment = (data) => {
+  return apiClient("comments/upload", {
+    method: "POST",
+    body: data,
+  });
+};
+
+export const deleteComment = (id) => {
+  return apiClient(`comments/delete/${id}`, {
+    method: "POST",
+    body: { comment_id: id },
+  });
+};

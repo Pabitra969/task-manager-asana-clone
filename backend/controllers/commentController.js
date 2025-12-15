@@ -1,4 +1,4 @@
-const { addComment, deleteComment, updateComment } = require('../models/commentModel');
+const { addComment, deleteComment, updateComment, getCommentsByTaskId } = require('../models/commentModel');
 const { createFile } = require('../models/fileModel');
 const { linkFileToTask } = require('../models/taskFileModel');
 
@@ -64,4 +64,17 @@ async function updateCommentHandler(req, res) {
   }
 }
 
-module.exports = { addCommentHandler, uploadFileAndCommentHandler, deleteCommentHandler, updateCommentHandler };
+async function getAllComments(req, res) {
+  try {
+    const { id } = req.params;
+    if(!id) return res.status(400).json({ message: 'No task_id provided' });
+    const comments = await getCommentsByTaskId(id);
+    res.json(comments);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: 'Server error from getAllComments' });
+  }
+}
+
+
+module.exports = { addCommentHandler, uploadFileAndCommentHandler, deleteCommentHandler, updateCommentHandler, getAllComments };

@@ -24,4 +24,12 @@ async function deleteComment({comment_id}) {
   return r.rows[0];
 }
 
-module.exports = { addComment, updateComment, deleteComment};
+async function getCommentsByTaskId(task_id) {
+  const r = await db.query(
+    `SELECT * FROM comments WHERE task_id=$1 ORDER BY created_at ASC`,
+    [task_id]
+  );
+  return r.rows;
+}
+
+module.exports = { addComment, updateComment, deleteComment, getCommentsByTaskId };

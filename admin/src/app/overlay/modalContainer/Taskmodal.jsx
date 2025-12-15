@@ -3,12 +3,15 @@
 import Assineedropdown from "@/app/components/Assineedropdown";
 import { X } from "lucide-react";
 import { updateTaskByProjectId } from "@/services/adminServices";
+import { getCommentsByTaskId, addCommentByTaskId} from "@/services/adminServices";
 import { useState, useEffect } from "react";
 
 export default function TaskModal({ open, onClose, projectname, task, setCurrTast, updateTaskInList }) {
   if (!open) return null;
 
   const [description, setDescription] = useState(task.description || "");
+  const [Comments, setComments] = useState([]);
+  const [newComment, setNewComment] = useState("");
 
   useEffect(() => {
     if (open) {
@@ -16,6 +19,12 @@ export default function TaskModal({ open, onClose, projectname, task, setCurrTas
     }
   }, [open, task.description]);
 
+  useEffect(() => {
+    getCommentsByTaskId(task.task_id).then((data) => {
+      setComments(data);
+    });
+  }, [task.task_id])
+  
 
   const handleDescriptionChange = async (e) => {
     const value = e.target.value;
@@ -34,6 +43,19 @@ export default function TaskModal({ open, onClose, projectname, task, setCurrTas
     }));
   };
 
+  const addCommentHandler = async () => {
+    if (newComment.trim() === "") return;
+
+    addCommentByTaskId({
+      comment_text: newComment,
+      task_id: task.task_id,
+    }
+    ).then((data) => {
+      setComments((prev) => [...prev, data]);
+      console.log(data)
+      setNewComment("");
+    });
+  }
 
   return (
     <>
@@ -103,36 +125,36 @@ export default function TaskModal({ open, onClose, projectname, task, setCurrTas
               />
             </div>
 
+            {/* Comments */}
+            {Comments?.length > 0 && (
+              <div>
+                <p className="text-sm text-[#ADB0B8] mb-2">Comments</p>
+                <div className="flex flex-col gap-3">
+                  {Comments.map((comment) => (
+                    <div key={comment.comment_id} className="bg-black/20 p-3 rounded-lg">
+                      <p className="text-xs text-white">{comment.comment_text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Comments */}
             <div>
-              <p className="text-sm text-[#ADB0B8] mb-2">Comments</p>
+              <p className="text-sm text-[#ADB0B8] mb-2">Add Comments</p>
               <input
                 placeholder="Add a comment..."
                 className="w-full bg-black/35 border border-[#565656] rounded-lg p-3 focus:outline-none focus:border-[#ADB0B8]"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") addCommentHandler();
+                  value=""
+                }}
+                onChange={(e) => setNewComment(e.target.value)}
               />
             </div>
           </div>
         </div>
       </div>
     </>
-  );
-}
-
-/* Reusable Field Component */
-function Field({ label, value, badge }) {
-  return (
-    <div className="bg-black/30 p-3 rounded-lg">
-      <p className="text-xs text-[#ADB0B8]">{label}</p>
-      <p
-        className={`mt-1 ${
-          badge
-            ? "inline-block px-2 py-1 rounded bg-green-700 text-xs"
-            : ""
-        }`}
-      >
-        {value}
-      </p>
-    </div>
   );
 }
