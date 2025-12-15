@@ -18,6 +18,7 @@ const Task = ({ projectId}) => {
   const [editText, setEditText] = useState("");
   const [deleteIndex, setDeleteIndex] = useState(null);
   const [projectName, setProjectName] = useState("");
+  const [statuses, setstatuses] = useState(null);
 
   const inputRef = useRef(null);
   const editRef = useRef(null);
@@ -25,7 +26,13 @@ const Task = ({ projectId}) => {
   // fetch the task at the loading of the project
   useEffect(() => {
     getTasksByProject(projectId).then((data) => {
-      setProjects(data);
+      const tasks = data.tasks.map((task) => ({
+        ...task,
+        status: data.statuses.find((status) => status.status_id === task.status_id),
+      }));
+      setProjects(tasks);
+      console.log(tasks);
+      setstatuses(data.statuses);
     });
   }, [])
   
@@ -64,23 +71,24 @@ const Task = ({ projectId}) => {
     };
   }, [addTask, newTask, projects]);
 
-  const startEditing = (index, title) => {
-    setEditIndex(index);
+  const startEditing = (task_id, title) => {
+    setEditIndex(task_id);
     setEditText(title);
     setTimeout(() => editRef.current?.focus(), 50);
   };
 
   const saveEdit = () => {
     if (editText.trim() !== "") {
-      const updated = [...projects];
-      updated[editIndex].title = editText;
+      const updated = projects.map((task) =>
+        task.task_id === editIndex ? { ...task, title: editText } : task
+      );
       setProjects(updated);
     }
     setEditIndex(null);
   };
 
   const confirmDelete = () => {
-    const updated = projects.filter((_, i) => i !== deleteIndex);
+    const updated = projects.filter((task) => task.task_id !== deleteIndex);
     setProjects(updated);
     setDeleteIndex(null);
   };
@@ -176,15 +184,18 @@ const Task = ({ projectId}) => {
                     className="bg-transparent outline-none text-white w-full"
                   />
                 ) : (
-                  <p className='hover:cursor-pointer'>{item.title}</p>
+                  <p className={`hover:cursor-pointer`}>{item.title}</p>
                 )}
 
 
                 {/* RIGHT SIDE ICONS */}
                 <div className="flex items-center space-x-4 ml-auto pr-10">
+                  {/* STATUS ICON */}
+                  <div className={`h-3 w-3 rounded-full`} style={{backgroundColor: item.status.status_color}}></div>
+                  <p>{item.status.status_name}</p>
 
                   {/* EDIT ICON */}
-                  <div className='hover:cursor-pointer ' onClick={() => startEditing(index, item.title)}
+                  <div className='hover:cursor-pointer ' onClick={() => startEditing(item.task_id, item.title)}
 >
                     <svg
                       fill="#646464"
@@ -203,7 +214,7 @@ const Task = ({ projectId}) => {
 
 
                   {/* DELETE ICON */}
-                  <div className='hover:cursor-pointer hover:bg-red-600 rounded-xs h-6 w-6 flex items-center justify-center' onClick={() => setDeleteIndex(index)}
+                  <div className='hover:cursor-pointer hover:bg-red-600 rounded-xs h-6 w-6 flex items-center justify-center' onClick={() => setDeleteIndex(item.task_id)}
                   >
                     <svg width="20px" height="20px" viewBox="0 0 1024 1024" className="icon" version="1.1" fill="#646464" stroke="#646464"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M960 160h-291.2a160 160 0 0 0-313.6 0H64a32 32 0 0 0 0 64h896a32 32 0 0 0 0-64zM512 96a96 96 0 0 1 90.24 64h-180.48A96 96 0 0 1 512 96zM844.16 290.56a32 32 0 0 0-34.88 6.72A32 32 0 0 0 800 320a32 32 0 1 0 64 0 33.6 33.6 0 0 0-9.28-22.72 32 32 0 0 0-10.56-6.72zM832 416a32 32 0 0 0-32 32v96a32 32 0 0 0 64 0v-96a32 32 0 0 0-32-32zM832 640a32 32 0 0 0-32 32v224a32 32 0 0 1-32 32H256a32 32 0 0 1-32-32V320a32 32 0 0 0-64 0v576a96 96 0 0 0 96 96h512a96 96 0 0 0 96-96v-224a32 32 0 0 0-32-32z" fill="#646464"></path><path d="M384 768V352a32 32 0 0 0-64 0v416a32 32 0 0 0 64 0zM544 768V352a32 32 0 0 0-64 0v416a32 32 0 0 0 64 0zM704 768V352a32 32 0 0 0-64 0v416a32 32 0 0 0 64 0z" fill="#646464"></path></g></svg>
                   </div>

@@ -1,4 +1,6 @@
 const { createTask, getTaskById, listTasksByProject } = require('../models/taskModel');
+const { listStatuses } = require('../models/statusModel');
+
 
 async function modifyTaskHandler(req, res) {
   try {
@@ -40,7 +42,10 @@ async function getTaskHandler(req, res) {
 async function listTasksByProjectHandler(req, res) {
   try {
     const tasks = await listTasksByProject(req.params.project_id);
-    res.json(tasks);
+    if (!tasks) return res.status(404).json({ message: 'Not found' });
+    const statuses = await listStatuses();
+    if (!statuses) return res.status(404).json({ message: 'Not found' });
+    res.json({tasks, statuses});
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: 'Server error from listTasksByProjectHandler' });
