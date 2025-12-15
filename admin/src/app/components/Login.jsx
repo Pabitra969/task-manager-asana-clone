@@ -7,10 +7,13 @@ import { loginUser } from "@/services/authService";
 const Login = () => {
   const router = useRouter();
 
-  const token = localStorage.getItem("token");
-  if(token) {
-    router.push("/dashboard");
-  }
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    if (token) {
+      router.push("/dashboard");
+    }
+  }, []);
 
   const [form, setForm] = useState({
     email: "",
