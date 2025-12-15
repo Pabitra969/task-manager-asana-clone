@@ -1,52 +1,77 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { getAllUsers, updateTaskByProjectId } from "@/services/adminServices";
 
-const Assineedropdown = ({taskProp}) => {
-  const [task, setTask] = useState(taskProp);
+const Assineedropdown = ({ taskProp }) => {
   const [users, setUsers] = useState([]);
   const [assignee, setAssignee] = useState(null);
   const [open, setOpen] = useState(false);
-  console.log("this log from Assineedropdown- " +  taskProp)
+  const dropdownRef = useRef(null);
 
   // Fetch users
   useEffect(() => {
-    getAllUsers().then((data) => {
-      setUsers(data);
-    });
+    const fetchUsers = async () => {
+      try {
+        const data = await getAllUsers();
+        setUsers(data || []);
+      } catch (err) {
+        console.error("Failed to fetch users", err);
+      }
+    };
+
+    fetchUsers();
   }, []);
 
-  // Set default assignee when users load 
+  // Set initial assignee from task
   useEffect(() => {
-    if (users.length > 0 && !assignee) {
-      if(task.assigned_user_id) {
-        const user = users.find((user) => user.user_id === task.assigned_user_id);
-        setAssignee(user);
-      } else {
-        setAssignee(null);
+    if (!users.length) return;
+
+    const selectedUser = users.find(
+      (u) => u.user_id === taskProp?.assigned_user_id
+    );
+
+    setAssignee(selectedUser || null);
+  }, [users, taskProp?.assigned_user_id]);
+
+  // Close on outside click
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target)
+      ) {
+        setOpen(false);
       }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () =>
+      document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Handle selection
+  const handleSelect = async (user) => {
+    setAssignee(user);
+    setOpen(false);
+
+    try {
+      await updateTaskByProjectId(taskProp.task_id, {
+        ...taskProp,
+        assigned_user_id: user ? user.user_id : null,
+      });
+    } catch (err) {
+      console.error("Failed to update assignee", err);
     }
-  }, [users]);
-
-
-  const assigneeHandler = () => {
-    if (assignee) {
-      setTask({ ...task, assigned_user_id: assignee.user_id });
-      updateTaskByProjectId(task.task_id, task);
-    } else {
-      setTask({ ...task, assigned_user_id: null });
-    }
-  }
-
+  };
 
   return (
-    <div className="relative w-64">
+    <div className="relative w-64" ref={dropdownRef}>
       {/* Label */}
       <p className="text-sm text-[#ADB0B8] mb-1">Assignee</p>
 
-      {/* Selected value */}
+      {/* Selected */}
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
@@ -54,14 +79,22 @@ const Assineedropdown = ({taskProp}) => {
           w-full flex items-center justify-between
           bg-black border border-[#565656]
           rounded-lg px-3 py-2
-          text-left text-sm
+          text-sm text-white
           hover:border-[#ADB0B8]
+          focus:outline-none
         "
       >
-        {assignee
-          ? `${assignee.first_name} ${assignee.last_name}`
-          : "Select assignee"}
-        <ChevronDown size={16} className="text-gray-400" />
+        <span>
+          {assignee
+            ? `${assignee.first_name} ${assignee.last_name}`
+            : "Unassigned"}
+        </span>
+        <ChevronDown
+          size={16}
+          className={`text-gray-400 transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+        />
       </button>
 
       {/* Dropdown */}
@@ -75,14 +108,22 @@ const Assineedropdown = ({taskProp}) => {
             max-h-48 overflow-y-auto
           "
         >
+          {/* Unassigned */}
+          <div
+            onClick={() => handleSelect(null)}
+            className="
+              px-3 py-2 text-sm cursor-pointer
+              text-[#ADB0B8]
+              hover:bg-black/40
+            "
+          >
+            Unassigned
+          </div>
+
           {users.map((user) => (
             <div
               key={user.user_id}
-              onClick={() => {
-                setAssignee(user);
-                assigneeHandler();
-                setOpen(false);
-              }}
+              onClick={() => handleSelect(user)}
               className="
                 px-3 py-2 text-sm cursor-pointer
                 hover:bg-black/40
