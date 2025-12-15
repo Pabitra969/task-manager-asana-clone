@@ -1,4 +1,4 @@
-const { createTask, getTaskById, listTasksByProject, deleteTask } = require('../models/taskModel');
+const { createTask, getTaskById, listTasksByProject, deleteTask, updateTask} = require('../models/taskModel');
 const { listStatuses } = require('../models/statusModel');
 
 
@@ -58,7 +58,7 @@ async function updateTaskHandler(req, res) {
   try {
     const task = await getTaskById(id);
     if(!task) return res.status(404).json({ message: 'Task not found' });
-    const updatedTask = await task.update(req.body);
+    const updatedTask = await updateTask(id, req.body);
     res.json(updatedTask);
   } catch (err) {
     console.log(err);

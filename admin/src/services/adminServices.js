@@ -76,3 +76,10 @@ export const deleteTaskByProjectId = (taskId) => {
     body: { task_id: taskId },
   });
 };
+
+export const updateTaskByProjectId = (taskId, data) => {
+  return apiClient(`tasks/update/${taskId}`, {
+    method: "POST",
+    body: data,
+  });
+};

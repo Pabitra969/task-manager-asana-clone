@@ -2,7 +2,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import Navbar from './Navbar'
 import { useRouter } from "next/navigation";
-import { getTasksByProject, addTaskByProjectId, deleteTaskByProjectId, getProjectById} from '@/services/adminServices';
+import { getTasksByProject, addTaskByProjectId, deleteTaskByProjectId, getProjectById, updateTaskByProjectId } from '@/services/adminServices';
 import Link from 'next/link';
 
 
@@ -82,7 +82,7 @@ const Task = ({ projectId}) => {
       const updated = projects.map((task) =>
         task.task_id === editIndex ? { ...task, title: editText } : task
       );
-      
+      updateTaskByProjectId(editIndex,{title:editText });
       setProjects(updated);
     }
     setEditIndex(null);
