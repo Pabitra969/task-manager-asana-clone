@@ -3,7 +3,7 @@
 import Assineedropdown from "@/app/components/Assineedropdown";
 import { X } from "lucide-react";
 
-export default function TaskModal({ open, onClose }) {
+export default function TaskModal({ open, onClose, projectname, task }) {
   if (!open) return null;
 
   return (
@@ -26,7 +26,7 @@ export default function TaskModal({ open, onClose }) {
         >
           {/* Header */}
           <div className=" bg-linear-to-l from-gradientRight to-cardBackground flex items-center justify-between px-6 py-4 border-b border-[#505051] sticky top-0 z-10 rounded-t-2xl">
-            <h2 className="text-xl font-semibold">Brevo Integration</h2>
+            <h2 className="text-xl font-semibold">{task.title}</h2>
             <button
               onClick={onClose}
               className="text-gray-400 hover:text-white"
@@ -46,7 +46,7 @@ export default function TaskModal({ open, onClose }) {
             <div>
               <p className="text-sm text-[#ADB0B8]">Project</p>
               <span className="inline-block mt-1 px-3 py-1 text-sm rounded-full bg-[#151516]">
-                ProvisCommerce.AI · Backlog
+                {projectname} · Backlog
               </span>
             </div>
 

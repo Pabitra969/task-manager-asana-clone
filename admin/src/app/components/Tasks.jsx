@@ -21,6 +21,7 @@ const Task = ({ projectId}) => {
   const [projectName, setProjectName] = useState("");
   const [statuses, setstatuses] = useState(null);
   const [editTask, setEditTask] = useState(false);
+  const [currTast, setCurrTast] = useState(null);
 
   const inputRef = useRef(null);
   const editRef = useRef(null);
@@ -36,13 +37,13 @@ const Task = ({ projectId}) => {
       console.log(tasks);
       setstatuses(data.statuses);
     });
-  }, [])
+  }, [projectId])
   
   useEffect(() => {
     getProjectById(projectId).then((data) => {
       setProjectName(data.name);
     });
-  }, [])
+  }, [projectId])
   
   const addTaskHandler = () => {
     setAddTask(true);
@@ -98,9 +99,11 @@ const Task = ({ projectId}) => {
   };
 
   // task handler to add description and assign the user also change the due date and status
-  const taskHandler = (e) => {
-    console.log("task handler called", e.target.id);
+  const currentTaskHandler = (task_id) => {
     setEditTask(true);
+    setCurrTast(projects.find((task) => {
+      if (task.task_id === task_id) return task;
+    }));
   }
 
 
@@ -194,7 +197,7 @@ const Task = ({ projectId}) => {
                     className="bg-transparent outline-none text-white md:w-2xl sm:w-xl "
                   />
                 ) : (
-                  <p className={`hover:cursor-pointer`} onClick={taskHandler}>{item.title}</p>
+                  <p className={`hover:cursor-pointer`} onClick={() => currentTaskHandler(item.task_id)}>{item.title}</p>
                 )}
 
 
@@ -264,8 +267,8 @@ const Task = ({ projectId}) => {
       )}
 
 
-      {editTask && (
-        <TaskModal open={editTask} onClose={() => setEditTask(false)}/>
+      {editTask && currTast && (
+        <TaskModal open={editTask} onClose={() => setEditTask(false)} projectname={projectName} task={currTast} />
       )}
 
     </section>
