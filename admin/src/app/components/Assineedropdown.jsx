@@ -1,20 +1,27 @@
-import React from 'react'
-import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+"use client";
 
-
+import { useState, useEffect } from "react";
+import { ChevronDown } from "lucide-react";
+import { getAllUsers } from "@/services/adminServices";
 
 const Assineedropdown = () => {
-  const users = [
-    "Pabitra Kumar Ghorai",
-    "Debjit Ghosh",
-    "Amit Kumar",
-    "Rahul Sharma",
-  ];
-  
+  const [users, setUsers] = useState([]);
+  const [assignee, setAssignee] = useState(null);
   const [open, setOpen] = useState(false);
-  const [assignee, setAssignee] = useState(users[0]);
 
+  // Fetch users
+  useEffect(() => {
+    getAllUsers().then((data) => {
+      setUsers(data);
+    });
+  }, []);
+
+  // Set default assignee when users load
+  useEffect(() => {
+    if (users.length > 0 && !assignee) {
+      setAssignee(users[0]);
+    }
+  }, [users, assignee]);
 
   return (
     <div className="relative w-64">
@@ -23,7 +30,8 @@ const Assineedropdown = () => {
 
       {/* Selected value */}
       <button
-        onClick={() => setOpen(!open)}
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
         className="
           w-full flex items-center justify-between
           bg-black border border-[#565656]
@@ -32,7 +40,9 @@ const Assineedropdown = () => {
           hover:border-[#ADB0B8]
         "
       >
-        {assignee}
+        {assignee
+          ? `${assignee.first_name} ${assignee.last_name}`
+          : "Select assignee"}
         <ChevronDown size={16} className="text-gray-400" />
       </button>
 
@@ -49,7 +59,7 @@ const Assineedropdown = () => {
         >
           {users.map((user) => (
             <div
-              key={user}
+              key={user.user_id}
               onClick={() => {
                 setAssignee(user);
                 setOpen(false);
@@ -59,13 +69,13 @@ const Assineedropdown = () => {
                 hover:bg-black/40
               "
             >
-              {user}
+              {user.first_name} {user.last_name}
             </div>
           ))}
         </div>
       )}
     </div>
   );
-}
+};
 
-export default Assineedropdown
+export default Assineedropdown;

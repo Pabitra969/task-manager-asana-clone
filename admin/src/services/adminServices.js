@@ -83,3 +83,7 @@ export const updateTaskByProjectId = (taskId, data) => {
     body: data,
   });
 };
+
+export const getAllUsers = () => {
+  return apiClient("admin/users");
+};

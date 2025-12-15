@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 
 export default function TaskModal({ open, onClose, projectname, task }) {
   if (!open) return null;
+  console.log(task);
 
   return (
     <>
