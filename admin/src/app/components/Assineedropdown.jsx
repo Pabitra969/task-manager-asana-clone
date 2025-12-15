@@ -2,12 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
-import { getAllUsers } from "@/services/adminServices";
+import { getAllUsers, updateTaskByProjectId } from "@/services/adminServices";
 
-const Assineedropdown = () => {
+const Assineedropdown = ({taskProp}) => {
+  const [task, setTask] = useState(taskProp);
   const [users, setUsers] = useState([]);
   const [assignee, setAssignee] = useState(null);
   const [open, setOpen] = useState(false);
+  console.log("this log from Assineedropdown- " +  taskProp)
 
   // Fetch users
   useEffect(() => {
@@ -16,12 +18,28 @@ const Assineedropdown = () => {
     });
   }, []);
 
-  // Set default assignee when users load
+  // Set default assignee when users load 
   useEffect(() => {
     if (users.length > 0 && !assignee) {
-      setAssignee(users[0]);
+      if(task.assigned_user_id) {
+        const user = users.find((user) => user.user_id === task.assigned_user_id);
+        setAssignee(user);
+      } else {
+        setAssignee(null);
+      }
     }
-  }, [users, assignee]);
+  }, [users]);
+
+
+  const assigneeHandler = () => {
+    if (assignee) {
+      setTask({ ...task, assigned_user_id: assignee.user_id });
+      updateTaskByProjectId(task.task_id, task);
+    } else {
+      setTask({ ...task, assigned_user_id: null });
+    }
+  }
+
 
   return (
     <div className="relative w-64">
@@ -62,6 +80,7 @@ const Assineedropdown = () => {
               key={user.user_id}
               onClick={() => {
                 setAssignee(user);
+                assigneeHandler();
                 setOpen(false);
               }}
               className="

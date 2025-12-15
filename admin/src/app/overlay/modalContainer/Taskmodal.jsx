@@ -2,10 +2,38 @@
 
 import Assineedropdown from "@/app/components/Assineedropdown";
 import { X } from "lucide-react";
+import { updateTaskByProjectId } from "@/services/adminServices";
+import { useState, useEffect } from "react";
 
-export default function TaskModal({ open, onClose, projectname, task }) {
+export default function TaskModal({ open, onClose, projectname, task, setCurrTast, updateTaskInList }) {
   if (!open) return null;
-  console.log(task);
+
+  const [description, setDescription] = useState(task.description || "");
+
+  useEffect(() => {
+    if (open) {
+      setDescription(task.description || "");
+    }
+  }, [open, task.description]);
+
+
+  const handleDescriptionChange = async (e) => {
+    const value = e.target.value;
+    setDescription(value);
+
+    await updateTaskByProjectId(task.task_id, {
+      ...task,                 
+      description: value,      
+    });
+
+    updateTaskInList(updatedTask);
+
+    setCurrTast((prev) => ({
+      ...prev,
+      description: value,
+    }));
+  };
+
 
   return (
     <>
@@ -40,7 +68,7 @@ export default function TaskModal({ open, onClose, projectname, task }) {
           <div className="flex-1 overflow-y-auto px-6 py-4 space-y-6">
             {/* Assignee */}
             <div>
-              <Assineedropdown/>
+              <Assineedropdown taskProp={task}/>
             </div>
 
             {/* Project */}
@@ -57,6 +85,7 @@ export default function TaskModal({ open, onClose, projectname, task }) {
 
               <textarea
                 placeholder="Add Description ..."
+                value={description}
                 rows={4}
                 className="
                   w-full
@@ -70,6 +99,7 @@ export default function TaskModal({ open, onClose, projectname, task }) {
                   focus:outline-none
                   focus:border-[#ADB0B8]
                 "
+                onChange={handleDescriptionChange}
               />
             </div>
 

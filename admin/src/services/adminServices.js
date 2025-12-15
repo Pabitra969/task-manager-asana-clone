@@ -87,3 +87,10 @@ export const updateTaskByProjectId = (taskId, data) => {
 export const getAllUsers = () => {
   return apiClient("admin/users");
 };
+
+export const addAssignee = (data, id) => {
+  return apiClient(`tasks/update/${id}`, {
+    method: "POST",
+    body: data,
+  });
+};

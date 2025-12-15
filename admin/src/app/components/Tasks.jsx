@@ -9,8 +9,6 @@ import TaskModal from '../overlay/modalContainer/Taskmodal';
 
 const Task = ({ projectId}) => {
 
-  console.log("project id in Task.jsx", projectId);
-
   const [addTask, setAddTask] = useState(false);
   const [newTask, setNewTask] = useState("");
   const [projects, setProjects] = useState([]);
@@ -26,6 +24,16 @@ const Task = ({ projectId}) => {
   const inputRef = useRef(null);
   const editRef = useRef(null);
 
+  const updateTaskInList = (updatedTask) => {
+    setProjects((prev) =>
+      prev.map((t) =>
+        t.task_id === updatedTask.task_id ? updatedTask : t
+      )
+    );
+    setCurrTast(updatedTask);
+  };
+
+
   // fetch the task at the loading of the project
   useEffect(() => {
     getTasksByProject(projectId).then((data) => {
@@ -34,7 +42,6 @@ const Task = ({ projectId}) => {
         status: data.statuses.find((status) => status.status_id === task.status_id),
       }));
       setProjects(tasks);
-      console.log(tasks);
       setstatuses(data.statuses);
     });
   }, [projectId])
@@ -268,7 +275,7 @@ const Task = ({ projectId}) => {
 
 
       {editTask && currTast && (
-        <TaskModal open={editTask} onClose={() => setEditTask(false)} projectname={projectName} task={currTast} />
+        <TaskModal open={editTask} onClose={() => setEditTask(false)} projectname={projectName} task={currTast} setCurrTast={setCurrTast} updateTaskInList={updateTaskInList} />
       )}
 
     </section>
