@@ -117,7 +117,7 @@ export default function TaskModal({ open, onClose, projectname, task, setCurrTas
             </div>
 
             {/* Project */}
-            <div>
+            <div className="flex gap-3 items-center">
               <p className="text-sm text-[#ADB0B8]">Project</p>
               <span className="inline-block mt-1 px-3 py-1 text-sm rounded-full bg-[#151516]">
                 {projectname} · Backlog
