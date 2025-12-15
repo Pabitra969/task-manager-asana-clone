@@ -69,3 +69,10 @@ export const addTaskByProjectId = (data, id) => {
 export const getProjectById = (id) => {
   return apiClient(`projects/${id}`);
 };
+
+export const deleteTaskByProjectId = (taskId) => {
+  return apiClient(`tasks/delete/${taskId}`, {
+    method: "DELETE",
+    body: { task_id: taskId },
+  });
+};

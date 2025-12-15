@@ -9,6 +9,6 @@ router.post('/:project_id/create', userAuth, createTaskHandler);
 router.get('/:id', userAuth, getTaskHandler);
 router.get('/:project_id/tasks', userAuth, listTasksByProjectHandler);
 router.post('/update/:id', userAuth, adminAuth, updateTaskHandler );
-router.post('/delete/:id', userAuth, adminAuth, deleteTaskHandler);
+router.delete('/delete/:id', userAuth, adminAuth, deleteTaskHandler);
 
 module.exports = router;

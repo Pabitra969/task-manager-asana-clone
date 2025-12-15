@@ -54,7 +54,7 @@ const Task = ({ projectId}) => {
 
       if (!inputRef.current.parentElement.contains(event.target)) {
         if (newTask.trim() !== "") {
-          setProjects([{ title: newTask }, ...projects]);
+          setProjects([{ title: newTask, status:{status_id:1, status_color:"#ADB0B8", status_name:"To Do", is_default:true} }, ...projects]);
           addTaskByProjectId({title:newTask }, projectId);
         }
         setNewTask("");
@@ -82,6 +82,7 @@ const Task = ({ projectId}) => {
       const updated = projects.map((task) =>
         task.task_id === editIndex ? { ...task, title: editText } : task
       );
+      
       setProjects(updated);
     }
     setEditIndex(null);
@@ -89,6 +90,7 @@ const Task = ({ projectId}) => {
 
   const confirmDelete = () => {
     const updated = projects.filter((task) => task.task_id !== deleteIndex);
+    deleteTaskByProjectId(deleteIndex);
     setProjects(updated);
     setDeleteIndex(null);
   };
@@ -145,7 +147,7 @@ const Task = ({ projectId}) => {
                       e.preventDefault();
 
                       if (newTask.trim() !== "") {
-                        setProjects([{ title: newTask }, ...projects]); // add to front
+                        setProjects([{ title: newTask, status:{status_id:1, status_color:"#ADB0B8", status_name:"To Do", is_default:true} }, ...projects]); // add to front
                         addTaskByProjectId({title:newTask }, projectId);
                       }
 
@@ -181,7 +183,7 @@ const Task = ({ projectId}) => {
                     onKeyDown={(e) => {
                       if (e.key === "Enter") saveEdit();
                     }}
-                    className="bg-transparent outline-none text-white w-full"
+                    className="bg-transparent outline-none text-white md:w-2xl sm:w-xl "
                   />
                 ) : (
                   <p className={`hover:cursor-pointer`}>{item.title}</p>
