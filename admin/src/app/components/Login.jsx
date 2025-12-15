@@ -13,13 +13,13 @@ const Login = () => {
   });
 
   const [error, setError] = useState("");
-  
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      router.push("/dashboard");
-    }
-  }, [router]);
+
+  // useEffect(() => {
+  //   const token = localStorage.getItem("token");
+  //   if (token) {
+  //     router.push("/dashboard");
+  //   }
+  // }, [router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
