@@ -4,6 +4,7 @@ import Navbar from './Navbar'
 import { useRouter } from "next/navigation";
 import { getTasksByProject, addTaskByProjectId, deleteTaskByProjectId, getProjectById, updateTaskByProjectId } from '@/services/adminServices';
 import Link from 'next/link';
+import TaskModal from '../overlay/modalContainer/Taskmodal';
 
 
 const Task = ({ projectId}) => {
@@ -19,6 +20,7 @@ const Task = ({ projectId}) => {
   const [deleteIndex, setDeleteIndex] = useState(null);
   const [projectName, setProjectName] = useState("");
   const [statuses, setstatuses] = useState(null);
+  const [editTask, setEditTask] = useState(false);
 
   const inputRef = useRef(null);
   const editRef = useRef(null);
@@ -94,6 +96,12 @@ const Task = ({ projectId}) => {
     setProjects(updated);
     setDeleteIndex(null);
   };
+
+  // task handler to add description and assign the user also change the due date and status
+  const taskHandler = (e) => {
+    console.log("task handler called", e.target.id);
+    setEditTask(true);
+  }
 
 
   return (
@@ -186,7 +194,7 @@ const Task = ({ projectId}) => {
                     className="bg-transparent outline-none text-white md:w-2xl sm:w-xl "
                   />
                 ) : (
-                  <p className={`hover:cursor-pointer`}>{item.title}</p>
+                  <p className={`hover:cursor-pointer`} onClick={taskHandler}>{item.title}</p>
                 )}
 
 
@@ -253,6 +261,11 @@ const Task = ({ projectId}) => {
             </div>
           </div>
         </div>
+      )}
+
+
+      {editTask && (
+        <TaskModal open={editTask} onClose={() => setEditTask(false)}/>
       )}
 
     </section>
