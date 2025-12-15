@@ -64,8 +64,10 @@ const Task = ({ projectId}) => {
 
       if (!inputRef.current.parentElement.contains(event.target)) {
         if (newTask.trim() !== "") {
-          setProjects([{ title: newTask, status:{status_id:1, status_color:"#ADB0B8", status_name:"To Do", is_default:true} }, ...projects]);
-          addTaskByProjectId({title:newTask }, projectId);
+          addTaskByProjectId({title:newTask }, projectId).then((data) => {
+            data = {status:statuses.find((status) => status.status_id === data.status_id), ...data} 
+            setProjects([data, ...projects]);
+          });
         }
         setNewTask("");
         setAddTask(false);
@@ -111,6 +113,13 @@ const Task = ({ projectId}) => {
     setCurrTast(projects.find((task) => {
       if (task.task_id === task_id) return task;
     }));
+  }
+
+  const addTaskByEnter = async () => {
+    addTaskByProjectId({title:newTask }, projectId).then((data) => {
+      data = {status:statuses.find((status) => status.status_id === data.status_id), ...data} 
+      setProjects([data, ...projects]);
+    });
   }
 
 
@@ -165,10 +174,13 @@ const Task = ({ projectId}) => {
                       e.preventDefault();
 
                       if (newTask.trim() !== "") {
-                        setProjects([{ title: newTask, status:{status_id:1, status_color:"#ADB0B8", status_name:"To Do", is_default:true} }, ...projects]); // add to front
-                        addTaskByProjectId({title:newTask }, projectId);
+                        addTaskByEnter();
+                        setNewTask("");
+                        setAddTask(false);
+                      } else {
+                        setAddTask(false);
                       }
-
+                    } else if (e.key === "Escape") {
                       setNewTask("");
                       setAddTask(false);
                     }

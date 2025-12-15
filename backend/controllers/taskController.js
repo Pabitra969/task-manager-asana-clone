@@ -21,6 +21,7 @@ async function createTaskHandler(req, res) {
     const {title} = req.body;
     if(!title) return res.status(400).json({ message: 'Title is required to add the task' });
     const task = await createTask({title, project_id});
+    console.log("Task from createTaskHandler:", task);
     res.json(task);
   } catch (err) {
     console.error(err);

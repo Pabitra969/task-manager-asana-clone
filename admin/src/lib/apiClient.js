@@ -49,7 +49,7 @@ export default async function apiClient(
     if (typeof window !== "undefined") {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-      window.location.href = "/login";
+      window.location.href = "/";
     }
     throw new Error("Unauthorized");
   }
