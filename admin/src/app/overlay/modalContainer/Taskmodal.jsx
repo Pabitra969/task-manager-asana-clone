@@ -1,6 +1,7 @@
 "use client";
 
 import Assineedropdown from "@/app/components/Assineedropdown";
+import StatusDropdown from "@/app/components/StatusDropdown";
 import { X, Paperclip } from "lucide-react";
 import { updateTaskByProjectId } from "@/services/adminServices";
 import { getCommentsByTaskId, addCommentByTaskId, uploadFileAndComment, getFilesByTaskId } from "@/services/adminServices";
@@ -142,6 +143,9 @@ export default function TaskModal({ open, onClose, projectname, task, setCurrTas
             {/* Assignee */}
             <div>
               <Assineedropdown taskProp={task}/>
+            </div>
+            <div className="mt-4">
+              <StatusDropdown taskProp={task} />
             </div>
 
             {/* Project */}

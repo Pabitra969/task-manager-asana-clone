@@ -4,6 +4,7 @@ import { X, Paperclip } from "lucide-react";
 import { updateTaskByProjectId } from "@/services/userServices";
 import { getCommentsByTaskId, addCommentByTaskId, uploadFileAndComment, getFilesByTaskId, getAllStatuses } from "@/services/userServices";
 import { useState, useEffect, useRef } from "react";
+import StatusDropdown from "@/app/components/StatusDropdown";
 
 export default function TaskModal({ open, onClose, task, setCurrTast, updateTaskInList }) {
   if (!open) return null;
@@ -140,9 +141,9 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
           <div className="flex-1 overflow-y-auto px-6 py-4 space-y-6">
             {/* Status */}
             <div>
-              <p className="text-sm text-[#ADB0B8] mb-2">Status</p>
-
-              <div className="flex items-center gap-2"></div>
+              <div className="flex items-center gap-2">
+                <StatusDropdown taskProp={task} />
+              </div>
             </div>
 
             {/* Description */}
