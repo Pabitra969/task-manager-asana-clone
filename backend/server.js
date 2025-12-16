@@ -10,6 +10,7 @@ const taskRoutes = require('./routes/taskRoutes');
 const userRoutes = require('./routes/userRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const projectRoutes = require('./routes/projectRoutes');
+const statusRoutes = require('./routes/statusRoutes');
 
 const app = express();
 app.use(cors({
@@ -28,6 +29,9 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/comments', commentRoutes);
+app.use('/api/statuses', statusRoutes);
+
+// Health check)
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 

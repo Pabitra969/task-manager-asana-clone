@@ -176,7 +176,7 @@ const AllTasks = () => {
         <Navbar/>
         <div className='ml-10 mr-10 mt-5 sm:ml-30 sm:mr-30 sm:mt-5 bg-linear-to-l from-cardBackground to-gradientRight max-h-[75vh] min-h-[75vh] overflow-y-auto custom-scrollbar border rounded-2xl border-[#505051] '>
           
-          <div className='sticky top-0 z-100 flex items-center justify-between bg-linear-to-l from-cardBackground to-gradientRight'>
+          <div className='sticky top-0 z-30 flex items-center justify-between bg-linear-to-l from-cardBackground to-gradientRight'>
             <div className='pl-10 text-xl font-bold sticky top-0 z-10 h-14 flex items-center gap-5'>
               <Link href={"/dashboard"}>
                 <div className='hover:cursor-pointer'>Your Projects</div>

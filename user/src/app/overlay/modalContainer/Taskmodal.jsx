@@ -2,7 +2,7 @@
 
 import { X, Paperclip } from "lucide-react";
 import { updateTaskByProjectId } from "@/services/userServices";
-import { getCommentsByTaskId, addCommentByTaskId, uploadFileAndComment, getFilesByTaskId } from "@/services/userServices";
+import { getCommentsByTaskId, addCommentByTaskId, uploadFileAndComment, getFilesByTaskId, getAllStatuses } from "@/services/userServices";
 import { useState, useEffect, useRef } from "react";
 
 export default function TaskModal({ open, onClose, task, setCurrTast, updateTaskInList }) {
@@ -14,6 +14,7 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
   const [newComment, setNewComment] = useState("");
   const [attachedFile, setAttachedFile] = useState(null);
   const [attactFileList, setAttachedFileList] = useState([]);
+  const [statuses, setStatuses] = useState([]);
   const fileInputRef = useRef()
 
   useEffect(() => {
@@ -81,7 +82,12 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
     }
   };
 
-
+  useEffect(() => {
+    getAllStatuses().then((data) => {
+      setStatuses(data);
+    })
+  }, [])
+  
 
   // handle file selection
   const handleFileChange = (e) => {
@@ -132,6 +138,12 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
 
           {/* Body */}
           <div className="flex-1 overflow-y-auto px-6 py-4 space-y-6">
+            {/* Status */}
+            <div>
+              <p className="text-sm text-[#ADB0B8] mb-2">Status</p>
+
+              <div className="flex items-center gap-2"></div>
+            </div>
 
             {/* Description */}
             <div>

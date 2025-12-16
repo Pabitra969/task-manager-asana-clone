@@ -41,3 +41,9 @@ export const uploadFileAndComment = (data) => {
 export const getFilesByTaskId = (id) => {
   return apiClient(`tasks/${id}/files`);
 };
+
+export const getAllStatuses = () => {
+  return apiClient("statuses/");
+};
+
+
