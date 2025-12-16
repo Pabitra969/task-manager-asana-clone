@@ -135,3 +135,7 @@ export const getAllProjects = () => {
 export const getStatuses = () => {
   return apiClient("statuses");
 };
+
+export const getAllStatuses = () => {
+  return apiClient("statuses");
+};  
