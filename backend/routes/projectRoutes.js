@@ -13,6 +13,6 @@ router.post("/update/:project_id", userAuth, adminAuth, updateProjectHandler);
 router.get("/:project_id", userAuth, adminAuth, getProjectByIdHandler);
 
 // Get all projects
-// router.get("/", userAuth, getAllProjects);
+router.get("/", userAuth, getAllProjects);
 
 module.exports = router;

@@ -1,6 +1,7 @@
-const { createTask, getTaskById, listTasksByProject, deleteTask, updateTask} = require('../models/taskModel');
+const { createTask, getTaskById, listTasksByProject, deleteTask, updateTask, getAllTasks} = require('../models/taskModel');
 const { listStatuses } = require('../models/statusModel');
 const { getFilesByTaskId } = require('../models/taskFileModel');
+const { get } = require('../routes/commentRoutes');
 
  
 
@@ -98,5 +99,16 @@ async function getFilesByTaskIdHandler(req, res) {
   }
 }
 
+async function getAllTasksHandler(req, res) {
+  try {
+    const tasks = await getAllTasks();
+    res.json(tasks);
+  }
+  catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error from getAllTasksHandler' });
+  }
+}
 
-module.exports = { createTaskHandler, getTaskHandler, listTasksByProjectHandler, updateTaskHandler, deleteTaskHandler, getFilesByTaskIdHandler};
+
+module.exports = { createTaskHandler, getTaskHandler, listTasksByProjectHandler, updateTaskHandler, deleteTaskHandler, getFilesByTaskIdHandler, getAllTasksHandler, modifyTaskHandler };

@@ -130,9 +130,14 @@ const Task = ({ projectId}) => {
         <div className='ml-10 mr-10 mt-5 sm:ml-30 sm:mr-30 sm:mt-5 bg-linear-to-l from-cardBackground to-gradientRight max-h-[75vh] min-h-[75vh] overflow-y-auto custom-scrollbar border rounded-2xl border-[#505051] '>
           
           <div className='pl-10 text-xl font-bold sticky top-0 z-10 bg-linear-to-l from-cardBackground to-gradientRight h-14 flex items-center gap-5'>
-            <p className='text-blue-400 hover:cursor-pointer'>{projectName}</p>
-            <Link href={"/dashboard"}>
-              <div className='hover:cursor-pointer'>All Project</div>
+            <Link href={"#"}>
+              <div className='hover:cursor-pointer text-blue-400'>{projectName}</div>
+            </Link>
+            <Link href={'/users'}>
+              <div className='cursor-pointer'>Users</div>
+            </Link>
+            <Link href={'/dashboard'}>
+              <div className='cursor-pointer'>Your Projects</div>
             </Link>
           </div>
 

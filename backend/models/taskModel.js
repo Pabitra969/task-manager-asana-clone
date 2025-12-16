@@ -34,4 +34,13 @@ async function deleteTask(task_id) {
   return r.rows[0];
 }
 
-module.exports = { createTask, getTaskById, listTasksByProject, updateTask, deleteTask };
+
+async function getAllTasks() {
+  const r = await db.query('SELECT * FROM tasks ORDER BY created_at DESC');
+  return r.rows;
+}
+
+
+
+
+module.exports = { createTask, getTaskById, listTasksByProject, updateTask, deleteTask, getAllTasks };

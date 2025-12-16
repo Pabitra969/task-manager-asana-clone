@@ -78,6 +78,9 @@ const User = () => {
             <Link href={'#'}>
               <div className='cursor-pointer text-blue-400'>Users</div>
             </Link>
+            <Link href={'/allTasks'}>
+              <div className='cursor-pointer'>All Tasks</div>
+            </Link>
           </div>
 
           <div>

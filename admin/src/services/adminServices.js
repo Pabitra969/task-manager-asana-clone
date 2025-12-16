@@ -123,3 +123,15 @@ export const deleteComment = (id) => {
 export const getFilesByTaskId = (id) => {
   return apiClient(`tasks/${id}/files`);
 };
+
+export const getAllTasks = () => {
+  return apiClient("tasks/all");
+};
+
+export const getAllProjects = () => {
+  return apiClient("projects/all");
+};
+
+export const getStatuses = () => {
+  return apiClient("statuses");
+};

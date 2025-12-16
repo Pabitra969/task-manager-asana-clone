@@ -124,6 +124,9 @@ const Dashboard = ({params}) => {
             <Link href={'/users'}>
               <div className='cursor-pointer'>Users</div>
             </Link>
+            <Link href={'/allTasks'}>
+              <div className='cursor-pointer'>All Tasks</div>
+            </Link>
           </div>
 
 
