@@ -81,7 +81,7 @@ async function deleteUsers(req, res) {
 
 async function updateUsers(req, res) {
   try {
-    const { user_id, email, first_name, last_name, password } = req.body;
+    const {user_id, email, first_name, last_name, password } = req.body;
     if (!user_id) {
       return res.status(400).json({ message: 'User ID is required' });
     }

@@ -12,9 +12,9 @@ export const createUser = (data) => {
 };
 
 export const updateUser = (id, data) => {
-  return apiClient(`admin/updateUser/${id}`, {
-    method: "PUT",
-    body: data,
+  return apiClient(`admin/updateUsers`, {
+    method: "POST",
+    body: { user_id:id, ...data },
   });
 }
 

@@ -72,17 +72,23 @@ const Task = () => {
             {tasks.map((item) => (
               <div 
                 key={item.task_id} 
-                className='pl-10 w-full h-12 flex items-center space-x-4 hover:bg-[#46484a] transition-all duration-300 border-[0.5px] border-t-0 border-l-0 border-r-0 border-[#646464]'
+                className='pl-10 w-full h-12 flex items-center justify-between space-x-4 hover:bg-[#46484a] transition-all duration-300 border-[0.5px] border-t-0 border-l-0 border-r-0 border-[#646464]'
               >
-                {/* Checkbox */}
-                <div className='h-4 w-4 rounded-full border border-[#646464] flex justify-center items-center hover:bg-green-950 hover:border-green-800 hover:cursor-pointer'>
-                  <svg viewBox="0 -0.5 25 25" fill="none">
-                    <path d="M5.5 12.5L10.167 17L19.5 8" stroke="#646464" strokeWidth="1.5" />
-                  </svg>
+                <div className='flex items-center gap-4'>
+                  {/* Checkbox */}
+                  <div className='h-4 w-4 rounded-full border border-[#646464] flex justify-center items-center hover:bg-green-950 hover:border-green-800 hover:cursor-pointer'>
+                    <svg viewBox="0 -0.5 25 25" fill="none">
+                      <path d="M5.5 12.5L10.167 17L19.5 8" stroke="#646464" strokeWidth="1.5" />
+                    </svg>
+                  </div>
+                  {/* Title */}
+                  <p className={`hover:cursor-pointer`} onClick={() => currentTaskHandler(item.task_id)}>{item.title}</p>
                 </div>
-
-                {/* Title */}
-                <p className={`hover:cursor-pointer`} onClick={() => currentTaskHandler(item.task_id)}>{item.title}</p>
+                {/* STATUS ICON */}
+                <div className='flex items-center pr-10 gap-3'>
+                  <div className={`h-3 w-3 rounded-full`} style={{backgroundColor: item.status.status_color}}></div>
+                  <p>{item.status.status_name}</p>
+                </div>
               </div>
 
             ))}
