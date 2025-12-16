@@ -18,6 +18,11 @@ async function listTasksByProject(project_id) {
   return r.rows;
 }
 
+async function listTasksByUser(user_id) {
+  const r = await db.query('SELECT * FROM tasks WHERE assigned_user_id=$1 ORDER BY created_at DESC', [user_id]);
+  return r.rows;
+}
+
 async function updateTask(task_id, { title, description="", assigned_user_id=null, status_id="1", due_date=null }) {
   const r = await db.query(
     `UPDATE tasks SET title=$1, description=$2, assigned_user_id=$3, status_id=$4, due_date=$5 WHERE task_id=$6 RETURNING *`,
@@ -43,4 +48,4 @@ async function getAllTasks() {
 
 
 
-module.exports = { createTask, getTaskById, listTasksByProject, updateTask, deleteTask, getAllTasks };
+module.exports = { createTask, getTaskById, listTasksByProject, updateTask, deleteTask, getAllTasks, listTasksByUser };

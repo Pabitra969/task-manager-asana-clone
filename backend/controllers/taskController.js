@@ -1,8 +1,20 @@
-const { createTask, getTaskById, listTasksByProject, deleteTask, updateTask, getAllTasks} = require('../models/taskModel');
+const { createTask, getTaskById, listTasksByProject, deleteTask, updateTask, getAllTasks, listTasksByUser} = require('../models/taskModel');
 const { listStatuses } = require('../models/statusModel');
 const { getFilesByTaskId } = require('../models/taskFileModel');
 const { get } = require('../routes/commentRoutes');
 
+async function listTasksForUserHandler(req, res) {
+  try {
+    const tasks = await listTasksByUser(req.user.user_id);
+    if (!tasks) return res.status(404).json({ message: 'Not found' });
+    const statuses = await listStatuses();
+    if (!statuses) return res.status(404).json({ message: 'Not found' });
+    res.json({tasks, statuses});
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error from listTasksForUserHandler' });
+  }
+}
  
 
 
@@ -111,4 +123,4 @@ async function getAllTasksHandler(req, res) {
 }
 
 
-module.exports = { createTaskHandler, getTaskHandler, listTasksByProjectHandler, updateTaskHandler, deleteTaskHandler, getFilesByTaskIdHandler, getAllTasksHandler, modifyTaskHandler };
+module.exports = { createTaskHandler, getTaskHandler, listTasksByProjectHandler, updateTaskHandler, deleteTaskHandler, getFilesByTaskIdHandler, getAllTasksHandler, modifyTaskHandler, listTasksForUserHandler };

@@ -1,10 +1,10 @@
 import React from 'react'
-import Dashboard from '../components/Dashboard'
+import Tasks from '../components/Tasks'
 
 const page = () => {
   return (
     <div>
-      <Dashboard/>
+      <Tasks/>
     </div>
   )
 }
