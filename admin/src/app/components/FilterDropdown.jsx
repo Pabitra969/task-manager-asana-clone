@@ -3,14 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Check } from "lucide-react";
 
-const FilterDropdown = ({
-  label,
-  options,
-  value,
-  onChange,
-  renderLabel,
-  allLabel = "All",
-}) => {
+const FilterDropdown = ({label, options, value, onChange, renderLabel, allLabel = "All",}) => {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 

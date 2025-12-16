@@ -248,7 +248,7 @@ const AllTasks = () => {
           <div>
 
             {/* Add new task button */}
-            <div 
+            {/* <div 
               className='pl-10 w-full h-12 flex items-center space-x-4 hover:bg-[#46484a] transition-all duration-300 border-[0.5px] border-t-0 border-l-0 border-r-0 border-[#646464] sticky top-14 z-10 bg-linear-to-l from-cardBackground to-gradientRight '
               onClick={addTaskHandler}
             >
@@ -259,10 +259,10 @@ const AllTasks = () => {
                 </svg>
               </div>
               <p className='hover:cursor-pointer'>add new tasks</p>
-            </div>
+            </div> */}
 
             {/* Input box for new task */}
-            {addTask && (
+            {/* {addTask && (
               <div 
                 className='pl-10 w-full h-12 flex items-center space-x-4 bg-black transition-all duration-300 border-[0.5px] border-t-0 border-l-0 border-r-0 border-[#646464]'
               >
@@ -296,7 +296,7 @@ const AllTasks = () => {
                   placeholder="New task..."
                 />
               </div>
-            )}
+            )} */}
 
             {/* Existing tasks list */}
             {filteredTasks.map((item) => (
