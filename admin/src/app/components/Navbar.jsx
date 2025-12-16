@@ -1,6 +1,7 @@
 "use client"
 import React from 'react'
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const Navbar = () => {
   const name = "Pabitra Kumar";
@@ -17,11 +18,30 @@ const Navbar = () => {
     router.push("/login")
   }
 
+
+  const currentTime = new Date().toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "numeric",
+    hour12: true
+  });
+
+  const [greeting, setGreeting] = useState("")
+
+  useEffect(() => {
+    if (currentTime >= "06:00" && currentTime < "12:00") {
+      setGreeting("Good Morning");
+    } else if (currentTime >= "12:00" && currentTime < "18:00") {
+      setGreeting("Good Afternoon");
+    } else {
+      setGreeting("Good Evening");
+    }
+  }, [currentTime]);
+
   return (
     <div className='ml-10 mr-10 pt-10 sm:ml-30 sm:mr-30 sm:pt-5 '>
       <p className='pb-3'>{currentDate}</p>
       <div className='flex justify-between'>
-        <h1 className='text-3xl'>Good Morning, {name}</h1>
+        <h1 className='text-3xl'>{greeting}, {name}</h1>
         <p className='text-xl font-bold hover:cursor-pointer justify-baseline hover:text-blue-400 transition-all duration-300' onClick={logoutHandler}>Log Out</p>
       </div>
     </div>

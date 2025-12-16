@@ -65,6 +65,9 @@ const Task = () => {
             <Link href={"#"}>
               <div className='hover:cursor-pointer text-blue-400'>My Tasks</div>
             </Link>
+            <Link href={"/taskboard"}>
+              <div className='hover:cursor-pointer'>Task Board</div>
+            </Link>
           </div>
 
           <div>
