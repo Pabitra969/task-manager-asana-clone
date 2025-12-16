@@ -2,8 +2,8 @@
 import React from 'react'
 import { useRouter } from "next/navigation";
 
-const Navbar = () => {
-  const name = "Pabitra Kumar";
+const Navbar = ({user}) => {
+  const name = `${user.first_name} ${user.last_name}`;
   const currentDate = new Date().toLocaleDateString("en-US", {
     weekday: "long",
     month: "long",
