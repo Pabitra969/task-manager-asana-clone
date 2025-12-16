@@ -119,3 +119,7 @@ export const deleteComment = (id) => {
     body: { comment_id: id },
   });
 };
+
+export const getFilesByTaskId = (id) => {
+  return apiClient(`tasks/${id}/files`);
+};

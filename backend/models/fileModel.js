@@ -8,4 +8,10 @@ async function createFile({ file_name, storage_path, mime_type, uploaded_by_user
   return r.rows[0];
 }
 
+async function getFileById(file_id) {
+  const r = await db.query('SELECT * FROM files WHERE file_id=$1', [file_id]);
+  return r.rows[0];
+}
+
+
 module.exports = { createFile };

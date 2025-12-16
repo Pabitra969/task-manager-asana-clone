@@ -20,7 +20,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Static uploads
-app.use('/uploads', express.static(path.join(__dirname, process.env.UPLOAD_DIR || 'upload')));
+app.use('/upload', express.static(path.join(__dirname, process.env.UPLOAD_DIR || 'upload')));
 
 // API
 app.use('/api/users', userRoutes);

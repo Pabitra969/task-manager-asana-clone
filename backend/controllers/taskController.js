@@ -1,5 +1,8 @@
 const { createTask, getTaskById, listTasksByProject, deleteTask, updateTask} = require('../models/taskModel');
 const { listStatuses } = require('../models/statusModel');
+const { getFilesByTaskId } = require('../models/taskFileModel');
+
+ 
 
 
 async function modifyTaskHandler(req, res) {
@@ -80,4 +83,20 @@ async function deleteTaskHandler(req, res) {
     res.status(500).json({ message: 'Server error from deleteTaskHandler' });
   }
 }
-module.exports = { createTaskHandler, getTaskHandler, listTasksByProjectHandler, updateTaskHandler, deleteTaskHandler};
+
+async function getFilesByTaskIdHandler(req, res) {
+  const { id } = req.params;
+  if(!id) return res.status(400).json({ message: 'Task ID is required' });
+  try {
+    const task = await getTaskById(id);
+    if(!task) return res.status(404).json({ message: 'Task not found' });
+    const files = await getFilesByTaskId(id);
+    res.json(files);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error from getFilesByTaskIdHandler' });
+  }
+}
+
+
+module.exports = { createTaskHandler, getTaskHandler, listTasksByProjectHandler, updateTaskHandler, deleteTaskHandler, getFilesByTaskIdHandler};

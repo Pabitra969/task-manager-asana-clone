@@ -3,16 +3,18 @@
 import Assineedropdown from "@/app/components/Assineedropdown";
 import { X, Paperclip } from "lucide-react";
 import { updateTaskByProjectId } from "@/services/adminServices";
-import { getCommentsByTaskId, addCommentByTaskId, uploadFileAndComment } from "@/services/adminServices";
+import { getCommentsByTaskId, addCommentByTaskId, uploadFileAndComment, getFilesByTaskId } from "@/services/adminServices";
 import { useState, useEffect, useRef } from "react";
 
 export default function TaskModal({ open, onClose, projectname, task, setCurrTast, updateTaskInList }) {
   if (!open) return null;
+  const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
   const [description, setDescription] = useState(task.description || "");
   const [Comments, setComments] = useState([]);
   const [newComment, setNewComment] = useState("");
   const [attachedFile, setAttachedFile] = useState(null);
+  const [attactFileList, setAttachedFileList] = useState([]);
   const fileInputRef = useRef()
 
   useEffect(() => {
@@ -96,6 +98,16 @@ export default function TaskModal({ open, onClose, projectname, task, setCurrTas
     }
   };
 
+  // fetch the file details
+  useEffect(() => {
+    getFilesByTaskId(task.task_id).then((data) => {
+      if (data.length > 0) {
+        setAttachedFileList(data);
+      }
+    });
+  }, [])
+  
+
   return (
     <>
       {/* Overlay */}
@@ -164,7 +176,52 @@ export default function TaskModal({ open, onClose, projectname, task, setCurrTas
               />
             </div>
 
-            
+            {/* Attached Files */}
+            {attactFileList.length > 0 && (
+              <div>
+                <p className="text-sm text-[#ADB0B8] mb-2">Attachments</p>
+
+                <div className="flex flex-col gap-2">
+                  {attactFileList.map((file) => {
+                    const isImage = file.mime_type?.startsWith("image/");
+                    const fileUrl = `${BACKEND_URL}${file.storage_path}`;
+
+                    return (
+                      <div
+                        key={file.file_id}
+                        className="flex items-center justify-between bg-black/20 border border-[#565656] rounded-lg px-3 py-2"
+                      >
+                        <div className="flex items-center gap-3">
+                          <Paperclip size={14} className="text-[#ADB0B8]" />
+
+                          {isImage ? (
+                            <img
+                              src={fileUrl}
+                              alt={file.file_name}
+                              className="w-12 h-12 object-cover rounded"
+                            />
+                          ) : (
+                            <span className="text-xs text-white truncate max-w-[220px]">
+                              {file.file_name}
+                            </span>
+                          )}
+                        </div>
+
+                        <a
+                          href={fileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs text-blue-400 hover:underline"
+                        >
+                          View
+                        </a>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
 
             {/* Comments */}
             {Comments?.length > 0 && (
