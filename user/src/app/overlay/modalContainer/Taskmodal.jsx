@@ -1,6 +1,5 @@
 "use client";
 
-import Assineedropdown from "@/app/components/Assineedropdown";
 import { X, Paperclip } from "lucide-react";
 import { updateTaskByProjectId } from "@/services/userServices";
 import { getCommentsByTaskId, addCommentByTaskId, uploadFileAndComment, getFilesByTaskId } from "@/services/userServices";
@@ -34,17 +33,11 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
     const value = e.target.value;
     setDescription(value);
 
-    await updateTaskByProjectId(task.task_id, {
-      ...task,                 
-      description: value,      
+    const updatedTask = await updateTaskByProjectId(task.task_id, {
+      description: value,
     });
 
     updateTaskInList(updatedTask);
-
-    setCurrTast((prev) => ({
-      ...prev,
-      description: value,
-    }));
   };
 
   const addCommentHandler = async () => {
@@ -139,12 +132,6 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
 
           {/* Body */}
           <div className="flex-1 overflow-y-auto px-6 py-4 space-y-6">
-            {/* Assignee */}
-            <div>
-              <Assineedropdown taskProp={task}/>
-            </div>
-
-            
 
             {/* Description */}
             <div>

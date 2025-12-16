@@ -23,11 +23,42 @@ async function listTasksByUser(user_id) {
   return r.rows;
 }
 
-async function updateTask(task_id, { title, description="", assigned_user_id=null, status_id="1", due_date=null }) {
-  const r = await db.query(
-    `UPDATE tasks SET title=$1, description=$2, assigned_user_id=$3, status_id=$4, due_date=$5 WHERE task_id=$6 RETURNING *`,
-    [title, description, assigned_user_id, status_id, due_date, task_id]
-  );
+async function updateTask(task_id, data) {
+  const { title, description, assigned_user_id, status_id, due_date } = data;
+  const fields = [];
+  const values = [];
+  let paramCount = 1;
+
+  if (title !== undefined) {
+    fields.push(`title = $${paramCount++}`);
+    values.push(title);
+  }
+  if (description !== undefined) {
+    fields.push(`description = $${paramCount++}`);
+    values.push(description);
+  }
+  if (assigned_user_id !== undefined) {
+    fields.push(`assigned_user_id = $${paramCount++}`);
+    values.push(assigned_user_id);
+  }
+  if (status_id !== undefined) {
+    fields.push(`status_id = $${paramCount++}`);
+    values.push(status_id);
+  }
+  if (due_date !== undefined) {
+    fields.push(`due_date = $${paramCount++}`);
+    values.push(due_date);
+  }
+
+  if (fields.length === 0) {
+    // Nothing to update
+    return getTaskById(task_id);
+  }
+
+  const query = `UPDATE tasks SET ${fields.join(', ')} WHERE task_id = $${paramCount} RETURNING *`;
+  values.push(task_id);
+
+  const r = await db.query(query, values);
   return r.rows[0];
 }
 

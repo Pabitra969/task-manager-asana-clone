@@ -8,7 +8,7 @@ const adminAuth = require('../middleware/adminAuth');
 router.get('/user', userAuth, listTasksForUserHandler);
 router.get('/all', userAuth, adminAuth, getAllTasksHandler)
 router.delete('/delete/:id', userAuth, adminAuth, deleteTaskHandler);
-router.post('/update/:id', userAuth, adminAuth, updateTaskHandler );
+router.post('/update/:id', userAuth, updateTaskHandler );
 router.post('/:project_id/create', userAuth, createTaskHandler);
 router.get('/:id', userAuth, getTaskHandler);
 router.get('/:project_id/tasks', userAuth, listTasksByProjectHandler);
