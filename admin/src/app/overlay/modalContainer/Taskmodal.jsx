@@ -3,7 +3,7 @@
 import Assineedropdown from "@/app/components/Assineedropdown";
 import { X, Paperclip } from "lucide-react";
 import { updateTaskByProjectId } from "@/services/adminServices";
-import { getCommentsByTaskId, addCommentByTaskId} from "@/services/adminServices";
+import { getCommentsByTaskId, addCommentByTaskId, uploadFileAndComment } from "@/services/adminServices";
 import { useState, useEffect, useRef } from "react";
 
 export default function TaskModal({ open, onClose, projectname, task, setCurrTast, updateTaskInList }) {
@@ -50,26 +50,42 @@ export default function TaskModal({ open, onClose, projectname, task, setCurrTas
     if (!newComment.trim() && !attachedFile) return;
 
     try {
-      const formData = new FormData();
-      formData.append("comment_text", newComment);
-      formData.append("task_id", task.task_id);
+      let response;
 
-      if (attachedFile) {
-        formData.append("file", attachedFile);
+      // case 1: comment only 
+      if (!attachedFile) {
+        response = await addCommentByTaskId({
+          task_id: task.task_id,
+          comment_text: newComment,
+        });
+
+        // response = comment
+        setComments((prev) => [...prev, response]);
       }
 
-      const data = await addCommentByTaskId(formData);
+      // case 2: comment + file
+      else {
+        const formData = new FormData();
+        formData.append("task_id", task.task_id);
+        formData.append("comment_text", newComment);
+        formData.append("file", attachedFile);
 
-      // Update UI immediately
-      setComments((prev) => [...prev, data]);
+        response = await uploadFileAndComment(formData);
 
-      // Reset input states
+        // response = { comment, file }
+        setComments((prev) => [...prev, response.comment]);
+      }
+
+      // reset inputs
       setNewComment("");
       setAttachedFile(null);
+      fileInputRef.current.value = "";
+
     } catch (err) {
       console.error("Failed to add comment", err);
     }
   };
+
 
 
   // handle file selection
@@ -147,6 +163,8 @@ export default function TaskModal({ open, onClose, projectname, task, setCurrTas
                 onChange={handleDescriptionChange}
               />
             </div>
+
+            
 
             {/* Comments */}
             {Comments?.length > 0 && (

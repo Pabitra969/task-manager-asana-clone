@@ -9,29 +9,34 @@ export default async function apiClient(
 
   if (typeof window !== "undefined") {
     token = localStorage.getItem("token");
-    user = localStorage.getItem("user");
-    if (user) user = JSON.parse(user);
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) user = JSON.parse(storedUser);
   }
 
-  // Inject user object into body automatically (for admin validation)
-  if (body) {
-    body = { 
-      ...body,
-      user   // attaches user info to all POST/PUT/PATCH requests
-    };
+  const isFormData = body instanceof FormData;
+
+  if (body && user) {
+    if (isFormData) {
+      body.append("user", JSON.stringify(user));
+    } else {
+      body = {
+        ...body,
+        user,
+      };
+    }
   }
 
   const options = {
     method,
     headers: {
-      "Content-Type": "application/json",
+      ...(isFormData ? {} : { "Content-Type": "application/json" }),
       Authorization: token ? `Bearer ${token}` : "",
       ...headers,
     },
   };
 
   if (body !== undefined) {
-    options.body = JSON.stringify(body);
+    options.body = isFormData ? body : JSON.stringify(body);
   }
 
   const response = await fetch(`${BASE}${path}`, options);
@@ -44,7 +49,7 @@ export default async function apiClient(
     data = text;
   }
 
-  // Unauthorized? Redirect to login
+  // Auth failure handling
   if (response.status === 401 || response.status === 403) {
     if (typeof window !== "undefined") {
       localStorage.removeItem("token");
@@ -55,9 +60,21 @@ export default async function apiClient(
   }
 
   if (!response.ok) {
-    const error = new Error(data?.message || "API Request Failed");
+    const errorMessage =
+      data?.message ||
+      data?.error ||
+      `Request failed with status ${response.status}`;
+
+    const error = new Error(errorMessage);
     error.status = response.status;
     error.data = data;
+
+    console.error("API ERROR:", {
+      status: response.status,
+      message: errorMessage,
+      response: data,
+    });
+
     throw error;
   }
 

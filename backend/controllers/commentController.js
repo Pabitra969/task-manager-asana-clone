@@ -19,9 +19,11 @@ async function uploadFileAndCommentHandler(req, res) {
   try {
     const file = req.file;
     const { task_id, comment_text } = req.body;
+    if(!comment_text) return res.status(400).json({ message: 'No comment_text provided' });
+
     if (!file) return res.status(400).json({ message: 'No file uploaded' });
 
-    const storage_path = `/uploads/${file.filename}`;
+    const storage_path = `/upload/${file.filename}`;
     const fileRow = await createFile({ file_name: file.originalname, storage_path, mime_type: file.mimetype, uploaded_by_user_id: req.user.user_id });
 
     // attach to task_files (optional)
