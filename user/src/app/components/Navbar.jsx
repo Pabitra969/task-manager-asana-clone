@@ -4,7 +4,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const Navbar = ({user}) => {
-  const name = `${user.first_name} ${user.last_name}`;
+  const name = user
+  ? `${user.first_name} ${user.last_name}`
+  : "User";
+
   const currentDate = new Date().toLocaleDateString("en-US", {
     weekday: "long",
     month: "long",

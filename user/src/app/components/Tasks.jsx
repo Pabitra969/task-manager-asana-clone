@@ -37,11 +37,12 @@ const Task = () => {
   // fetch the task at the loading of the project
   useEffect(() => {
     getTasksForUser().then((data) => {
-      const tasks = data.tasks.map((task) => ({
+      const task = data.tasks.map((task) => ({
         ...task,
         status: data.statuses.find((status) => status.status_id === task.status_id),
       }));
-      setTasks(tasks);
+      setTasks(task);
+      console.log(tasks);
     });
   }, [])
   
@@ -89,8 +90,8 @@ const Task = () => {
                 </div>
                 {/* STATUS ICON */}
                 <div className='flex items-center pr-10 gap-3'>
-                  <div className={`h-3 w-3 rounded-full`} style={{backgroundColor: item.status.status_color}}></div>
-                  <p>{item.status.status_name}</p>
+                  <div className={`h-3 w-3 rounded-full`} style={{backgroundColor: item.status?.status_color}}></div>
+                  <p>{item.status?.status_name}</p>
                 </div>
               </div>
 

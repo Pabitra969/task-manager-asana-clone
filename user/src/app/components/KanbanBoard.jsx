@@ -3,11 +3,15 @@ import { useEffect, useState } from 'react'
 import React from 'react'
 import Navbar from './Navbar'
 import Link from 'next/link'
+import { getTasksForUser, getAllStatuses } from '@/services/userServices';
+import KanbanColumn from './KanbanColumn';
+import KanbanCard from './KanbanCard'
 
 const KanbanBoard = () => {
   const [user, setUser] = useState(null);
   const [statuses, setStatuses] = useState([]);
   const [tasks, setTasks] = useState([]);
+
 
   // load the user
   useEffect(() => {
@@ -19,8 +23,51 @@ const KanbanBoard = () => {
     }
   }, [])
 
-  // fetch the status
-  
+  // fetch the task at the loading of the project
+    useEffect(() => {
+      getTasksForUser().then((data) => {
+        const tasks = data.tasks.map((task) => ({
+          ...task,
+          status: data.statuses.find((status) => status.status_id === task.status_id),
+        }));
+        setTasks(tasks);
+      });
+    }, [])
+
+    // fetch the statuses
+    useEffect(() => {
+        const fetchStatuses = async () => {
+          try {
+            const data = await getAllStatuses();
+            setStatuses(data || []);
+          } catch (err) {
+            console.error("Failed to fetch statuses", err);
+          }
+        };
+    
+        fetchStatuses();
+      }, []);
+
+      const tasksByStatus = statuses.reduce((acc, status) => {
+        acc[status.status_id] = [];
+        return acc;
+      }, {});
+
+      tasks.forEach((task) => {
+        if (tasksByStatus[task.status_id]) {
+          tasksByStatus[task.status_id].push(task);
+        }
+      });
+
+
+
+
+
+
+
+
+
+
 
   return (
     <section className='bg-linear-to-tr from-gradientLeft to-gradientRight min-h-screen'>
@@ -38,7 +85,16 @@ const KanbanBoard = () => {
           </div>
 
 
-
+          {/* Kanban Board */}
+          <div className="flex gap-6 p-6 overflow-x-auto">
+            {statuses.map((status) => (
+              <KanbanColumn
+                key={status.status_id}
+                status={status}
+                tasks={tasksByStatus[status.status_id] || []}
+              />
+            ))}
+          </div>
         </div>
 
       </div>
