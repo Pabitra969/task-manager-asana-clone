@@ -13,7 +13,7 @@ const projectRoutes = require('./routes/projectRoutes');
 
 const app = express();
 app.use(cors({
-  origin: "http://localhost:3000", // your frontend
+  origin: ["http://localhost:3000", "http://localhost:3001"], // admin panel & user panel
     credentials: true,
 }));
 app.use(express.json());
