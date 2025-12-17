@@ -1,14 +1,14 @@
 "use client"
 import React, { useState, useRef, useEffect } from 'react'
 import Navbar from './Navbar'
-import { createUser, getUsers, deleteUser, updateUser} from '@/services/adminServices'
+import { createUser, getUsers, deleteUser, updateUser, getUserForAdmin} from '@/services/adminServices'
 import Link from 'next/link'
 
 const User = () => {
   const [users, setUsers] = useState([]);
 
   useEffect(() => {
-    getUsers().then((data) => {
+    getUserForAdmin().then((data) => {
       setUsers(data);
       console.log(data);
     });

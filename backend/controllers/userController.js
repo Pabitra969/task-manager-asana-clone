@@ -1,4 +1,4 @@
-const { createUser, findByEmail, listAllUsers, createUserByAdmin, deleteUserByIds, updateUserById } = require('../models/userModel');
+const { createUser, findByEmail, listAllUsers, createUserByAdmin, deleteUserByIds, updateUserById, listAdminAllUsers } = require('../models/userModel');
 const { hashPassword, comparePassword, signToken } = require('../utils/auth');
 
 async function signup(req, res) {
@@ -49,6 +49,17 @@ async function getAllUsers(req, res) {
     res.status(500).json({ message: 'Server error from getAllUsers' });
   }
 }
+
+async function getAdminAllUsers(req, res) {
+  try {
+    const users = await listAdminAllUsers();
+    res.json(users);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Server error from getAdminAllUsers' });
+  }
+}
+  
 
 async function addUser(req, res) {
   try {
@@ -109,4 +120,4 @@ async function updateUsers(req, res) {
 
 
 
-module.exports = { signup, login, getAllUsers, addUser, logout, deleteUsers, updateUsers }; 
+module.exports = { signup, login, getAllUsers, addUser, logout, deleteUsers, updateUsers, getAdminAllUsers }; 

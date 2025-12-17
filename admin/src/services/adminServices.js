@@ -4,6 +4,11 @@ export const getUsers = () => {
   return apiClient("admin/users");
 };
 
+export const getUserForAdmin = (id) => {
+  return apiClient("admin/users/all");
+};
+
+
 export const createUser = (data) => {
   return apiClient("admin/addUser", {
     method: "POST",

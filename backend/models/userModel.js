@@ -28,9 +28,15 @@ async function findById(id) {
 }
 
 async function listAllUsers() {
+  const r = await db.query('SELECT * FROM users WHERE role != \'admin\' AND account_status != \'inactive\' ORDER BY created_at DESC');
+  return r.rows;
+}
+
+async function listAdminAllUsers() {
   const r = await db.query('SELECT * FROM users WHERE role != \'admin\' ORDER BY created_at DESC');
   return r.rows;
 }
+
 
 async function deleteUserByIds(user_ids) {
   const res = await db.query(
@@ -68,4 +74,4 @@ async function updateUserById(user_id, { email, first_name, last_name, role="use
 }
 
 
-module.exports = { createUser, findByEmail, findById, listAllUsers, createUserByAdmin, deleteUserByIds, updateUserById };
+module.exports = { createUser, findByEmail, findById, listAllUsers, createUserByAdmin, deleteUserByIds, updateUserById, listAdminAllUsers };

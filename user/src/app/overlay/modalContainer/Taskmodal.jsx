@@ -17,6 +17,11 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
   const [attactFileList, setAttachedFileList] = useState([]);
   const [statuses, setStatuses] = useState([]);
   const fileInputRef = useRef()
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    setUser(JSON.parse(localStorage.getItem("user")));
+  }, []) 
 
   useEffect(() => {
     if (open) {
@@ -242,7 +247,7 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
                   {/* USER INFO */}
                   <div className="flex items-center gap-2 text-xs text-[#ADB0B8]">
                     <span className="font-semibold text-blue-300">
-                      {comment.user_name || "Unknown User"}
+                      {comment.user_name || user.first_name + " " + user.last_name}
                     </span>
                     <span>•</span>
                     <span>
