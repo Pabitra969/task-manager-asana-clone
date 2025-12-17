@@ -46,7 +46,9 @@ const Dashboard = ({params}) => {
 
   // add project
   const addProjectHandler = (newTask) => {
-    addProject(newTask)
+    addProject(newTask).then((data) => {
+      setProjects([data, ...projects]);
+    });
   }
 
   // Open input box
@@ -62,7 +64,6 @@ const Dashboard = ({params}) => {
 
       if (!inputRef.current.parentElement.contains(event.target)) {
         if (newTask.trim() !== "") {
-          setProjects([{ name: newTask }, ...projects]);
           addProjectHandler({ name: newTask });
         }
         setNewTask("");
@@ -167,7 +168,6 @@ const Dashboard = ({params}) => {
                       e.preventDefault();
 
                       if (newTask.trim() !== "") {
-                        setProjects([{ name: newTask }, ...projects]);
                         addProjectHandler({name: newTask}); // add to front
                       }
 
