@@ -6,12 +6,39 @@ import Link from 'next/link'
 import { getTasksForUser, getAllStatuses } from '@/services/userServices';
 import KanbanColumn from './KanbanColumn';
 import KanbanCard from './KanbanCard'
+import { DndContext, useDrag, useDrop, useSortable, closestCorners } from "@dnd-kit/core";
+import { updateTaskByProjectId } from '@/services/userServices';
 
 const KanbanBoard = () => {
   const [user, setUser] = useState(null);
   const [statuses, setStatuses] = useState([]);
   const [tasks, setTasks] = useState([]);
 
+  const handleDragEnd = ({ active, over }) => {
+  if (!over) return;
+
+  const taskId = Number(active.id.replace("task-", ""));
+    const newStatusId = Number(over.id.replace("status-", ""));
+
+    // Same column → do nothing
+    const task = tasks.find((t) => t.task_id === taskId);
+    if (!task || task.status_id === newStatusId) return;
+
+    // 1️⃣ Optimistic UI update
+    setTasks((prev) =>
+      prev.map((t) =>
+        t.task_id === taskId
+          ? { ...t, status_id: newStatusId }
+          : t
+      )
+    );
+
+    // 2️⃣ Backend update
+    updateTaskByProjectId(taskId, {
+      ...task,
+      status_id: newStatusId,
+    });
+  };
 
   // load the user
   useEffect(() => {
@@ -85,16 +112,21 @@ const KanbanBoard = () => {
           </div>
 
 
-          {/* Kanban Board */}
-          <div className="flex gap-6 p-6 overflow-x-auto">
-            {statuses.map((status) => (
-              <KanbanColumn
-                key={status.status_id}
-                status={status}
-                tasks={tasksByStatus[status.status_id] || []}
-              />
-            ))}
-          </div>
+          <DndContext 
+            collisionDetection={closestCorners}
+            onDragEnd={handleDragEnd}
+          >
+            {/* Kanban Board */}
+            <div className="flex gap-6 p-6 overflow-x-auto">
+              {statuses.map((status) => (
+                <KanbanColumn
+                  key={status.status_id}
+                  status={status}
+                  tasks={tasksByStatus[status.status_id] || []}
+                />
+              ))}
+            </div>
+          </DndContext>
         </div>
 
       </div>

@@ -30,9 +30,14 @@ const Navbar = ({user}) => {
   const [greeting, setGreeting] = useState("")
 
   useEffect(() => {
-    if (currentTime >= "06:00" && currentTime < "12:00") {
+    const current = currentTime.split(" ")[0]; // "9:30"
+    const [hours, minutes] = current.split(":").map(Number);
+
+    const totalMinutes = hours * 60 + minutes;
+
+    if (totalMinutes >= 6 * 60 && totalMinutes < 12 * 60) {
       setGreeting("Good Morning");
-    } else if (currentTime >= "12:00" && currentTime < "18:00") {
+    } else if (totalMinutes >= 12 * 60 && totalMinutes < 18 * 60) {
       setGreeting("Good Afternoon");
     } else {
       setGreeting("Good Evening");
