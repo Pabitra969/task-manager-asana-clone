@@ -149,7 +149,14 @@ export default function TaskModal({ open, onClose, projectname, task, setCurrTas
               <Assineedropdown taskProp={task}/>
             </div>
             <div className="mt-4">
-              <StatusDropdown taskProp={task} />
+              <StatusDropdown
+                taskProp={task}
+                onStatusChange={(updatedTask) => {
+                  updateTaskInList(updatedTask);
+                  setCurrTast(updatedTask);
+                }}
+              />
+
             </div>
 
             {/* Project */}

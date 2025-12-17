@@ -145,7 +145,14 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
             {/* Status */}
             <div>
               <div className="flex items-center gap-2">
-                <StatusDropdown taskProp={task} />
+                <StatusDropdown
+                  taskProp={task}
+                  onStatusChange={(updatedTask) => {
+                    updateTaskInList(updatedTask);
+                    setCurrTast(updatedTask);
+                  }}
+                />
+
               </div>
             </div>
 

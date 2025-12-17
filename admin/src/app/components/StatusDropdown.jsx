@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { getAllStatuses, updateTaskByProjectId } from "@/services/adminServices";
 
-const StatusDropdown = ({ taskProp }) => {
+const StatusDropdown = ({ taskProp, onStatusChange }) => {
   const [statuses, setStatuses] = useState([]);
   const [status, setStatus] = useState(null);
   const [open, setOpen] = useState(false);
@@ -56,15 +56,21 @@ const StatusDropdown = ({ taskProp }) => {
     setStatus(newStatus);
     setOpen(false);
 
+    const updatedTask = {
+      ...taskProp,
+      status_id: newStatus.status_id,
+      status: newStatus, 
+    };
     try {
       await updateTaskByProjectId(taskProp.task_id, {
-        ...taskProp,
-        status_id: newStatus ? newStatus.status_id : null,
+        status_id: newStatus.status_id,
       });
+      onStatusChange?.(updatedTask);
     } catch (err) {
       console.error("Failed to update status", err);
     }
   };
+
 
   return (
     <div className="relative w-64 flex gap-3 items-center" ref={dropdownRef}>
