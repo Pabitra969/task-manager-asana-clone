@@ -89,6 +89,10 @@ export default function TaskModal({ open, onClose, projectname, task, setCurrTas
     }
   };
 
+  //helper function to map the comment with the file
+  const getFileById = (fileId) => {
+  return attactFileList.find((file) => file.file_id === fileId);
+};
 
 
   // handle file selection
@@ -152,7 +156,7 @@ export default function TaskModal({ open, onClose, projectname, task, setCurrTas
             <div className="flex gap-3 items-center">
               <p className="text-sm text-[#ADB0B8]">Project</p>
               <span className="inline-block mt-1 px-3 py-1 text-sm rounded-full bg-[#151516]">
-                {projectname} · Backlog
+                {projectname}
               </span>
             </div>
 
@@ -228,18 +232,66 @@ export default function TaskModal({ open, onClose, projectname, task, setCurrTas
 
 
             {/* Comments */}
-            {Comments?.length > 0 && (
-              <div>
+            {Comments.map((comment) => {
+              const file = getFileById(comment.file_id);
+              const isImage = file?.mime_type?.startsWith("image/");
+              const fileUrl = file
+              ? `${BACKEND_URL}${file.storage_path}`
+              : null;
+              
+              return (
+                <div
+                key={comment.comment_id}
+                className="bg-black/20 p-3 rounded-lg space-y-2"
+                >
                 <p className="text-sm text-[#ADB0B8] mb-2">Comments</p>
-                <div className="flex flex-col gap-3">
-                  {Comments.map((comment) => (
-                    <div key={comment.comment_id} className="bg-black/20 p-3 rounded-lg">
-                      <p className="text-xs text-white">{comment.comment_text}</p>
+                  {/* Comment text */}
+                  <p className="text-xs text-white">
+                    {comment.comment_text}
+                  </p>
+
+                  {/* File preview linked to this comment */}
+                  {file && (
+                    <div
+                      className="
+                        inline-flex items-center gap-3
+                        bg-black/30
+                        border border-[#565656]
+                        rounded-lg
+                        px-3 py-2
+                        max-w-fit
+                      "
+                    >
+                      <Paperclip size={14} className="text-[#ADB0B8]" />
+
+                      {/* Preview */}
+                      {isImage ? (
+                        <img
+                          src={fileUrl}
+                          alt={file.file_name}
+                          className="w-12 h-12 object-cover rounded"
+                        />
+                      ) : (
+                        <span className="text-xs text-white max-w-[140px] truncate">
+                          {file.file_name}
+                        </span>
+                      )}
+
+                      {/* View */}
+                      <a
+                        href={fileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-blue-400 hover:underline whitespace-nowrap"
+                      >
+                        View
+                      </a>
                     </div>
-                  ))}
+                  )}
                 </div>
-              </div>
-            )}
+              );
+            })}
+
 
             {/* Add Comments */}
 

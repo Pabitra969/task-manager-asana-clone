@@ -81,22 +81,36 @@ const AllTasks = () => {
 }, [users]);
 
 
-  useEffect(() => { // This useEffect now depends on statuses and users
-    if (!statuses || users.length === 0) return;
+  useEffect(() => {
+    if (!statuses || users.length === 0 || allProjects.length === 0) return;
 
     getAllTasks().then((data) => {
       const mappedTasks = data.map((task) => ({
         ...task,
-        status: statuses.find(
-          (status) => status.status_id === task.status_id
-        ) || null,
+
+        // map status
+        status:
+          statuses.find(
+            (status) => status.status_id === task.status_id
+          ) || null,
+
+        // map assigned user
         assigned_to:
-          users.find((user) => user.user_id === task.assigned_user_id) || null,
+          users.find(
+            (user) => user.user_id === task.assigned_user_id
+          ) || null,
+
+        // map project
+        project:
+          allProjects.find(
+            (project) => project.project_id === task.project_id
+          ) || null,
       }));
 
       setTasks(mappedTasks);
     });
-  }, [statuses, users]);
+  }, [statuses, users, allProjects]);
+
 
   
   const addTaskHandler = () => {
@@ -394,7 +408,7 @@ const AllTasks = () => {
 
 
       {editTask && currTast && (
-        <TaskModal open={editTask} onClose={() => setEditTask(false)} projectname={projectName} task={currTast} setCurrTast={setCurrTast} updateTaskInList={updateTaskInList} />
+        <TaskModal open={editTask} onClose={() => setEditTask(false)} projectname={currTast.project.name} task={currTast} setCurrTast={setCurrTast} updateTaskInList={updateTaskInList} />
       )}
 
     </section>
