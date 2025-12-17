@@ -106,7 +106,10 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
       }
     });
   }, [])
-  
+
+  const getFileById = (fileId) => {
+    return attactFileList.find((file) => file.file_id === fileId);
+  };  
 
   return (
     <>
@@ -216,20 +219,67 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
               </div>
             )}
 
+            <p className="text-sm text-[#ADB0B8] mb-2">Comments</p>
+            {Comments.map((comment) => {
+              const file = getFileById(comment.file_id);
+              const isImage = file?.mime_type?.startsWith("image/");
+              const fileUrl = file
+                ? `${BACKEND_URL}${file.storage_path}`
+                : null;
 
-            {/* Comments */}
-            {Comments?.length > 0 && (
-              <div>
-                <p className="text-sm text-[#ADB0B8] mb-2">Comments</p>
-                <div className="flex flex-col gap-3">
-                  {Comments.map((comment) => (
-                    <div key={comment.comment_id} className="bg-black/20 p-3 rounded-lg">
-                      <p className="text-xs text-white">{comment.comment_text}</p>
+              return (
+                <div
+                  key={comment.comment_id}
+                  className="bg-black/20 p-3 rounded-lg space-y-2"
+                >
+                  {/* Comment text */}
+                  <p className="text-xs text-white">
+                    {comment.comment_text}
+                  </p>
+
+                  {/* File preview mapped to this comment */}
+                  {file && (
+                    <div
+                      className="
+                        inline-flex items-center gap-3
+                        bg-black/30
+                        border border-[#565656]
+                        rounded-lg
+                        px-3 py-2
+                        max-w-fit
+                      "
+                    >
+                      <Paperclip size={14} className="text-[#ADB0B8]" />
+
+                      {/* Preview */}
+                      {isImage ? (
+                        <img
+                          src={fileUrl}
+                          alt={file.file_name}
+                          className="w-12 h-12 object-cover rounded"
+                        />
+                      ) : (
+                        <span className="text-xs text-white max-w-[140px] truncate">
+                          {file.file_name}
+                        </span>
+                      )}
+
+                      {/* View */}
+                      <a
+                        href={fileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-blue-400 hover:underline whitespace-nowrap"
+                      >
+                        View
+                      </a>
                     </div>
-                  ))}
+                  )}
+
                 </div>
-              </div>
-            )}
+              );
+            })}
+
 
             {/* Add Comments */}
 

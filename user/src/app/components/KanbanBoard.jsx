@@ -5,7 +5,6 @@ import Navbar from './Navbar'
 import Link from 'next/link'
 import { getTasksForUser, getAllStatuses } from '@/services/userServices';
 import KanbanColumn from './KanbanColumn';
-import KanbanCard from './KanbanCard'
 import { DndContext, useDrag, useDrop, useSortable, closestCorners } from "@dnd-kit/core";
 import { updateTaskByProjectId } from '@/services/userServices';
 
@@ -20,11 +19,11 @@ const KanbanBoard = () => {
   const taskId = Number(active.id.replace("task-", ""));
     const newStatusId = Number(over.id.replace("status-", ""));
 
-    // Same column → do nothing
+    // Same column -> do nothing
     const task = tasks.find((t) => t.task_id === taskId);
     if (!task || task.status_id === newStatusId) return;
 
-    // 1️⃣ Optimistic UI update
+    // Optimistic UI update
     setTasks((prev) =>
       prev.map((t) =>
         t.task_id === taskId
@@ -33,7 +32,7 @@ const KanbanBoard = () => {
       )
     );
 
-    // 2️⃣ Backend update
+    // Backend update
     updateTaskByProjectId(taskId, {
       ...task,
       status_id: newStatusId,
