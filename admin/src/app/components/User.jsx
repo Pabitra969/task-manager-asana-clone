@@ -10,6 +10,7 @@ const User = () => {
   useEffect(() => {
     getUsers().then((data) => {
       setUsers(data);
+      console.log(data);
     });
   }, []);
 
@@ -20,7 +21,9 @@ const User = () => {
     last_name: "",
     email: "",
     password: "",
+    account_status: "inactive"
   });
+
 
   const [showAddModal, setShowAddModal] = useState(false);
 
@@ -29,6 +32,7 @@ const User = () => {
     last_name: "",
     email: "",
     password: "",
+    account_status: "inactive"
   });
 
 
@@ -126,7 +130,8 @@ const User = () => {
                       first_name: item.first_name,
                       last_name: item.last_name,
                       email: item.email,
-                      password: item.password || "", // optional
+                      password: "",
+                      account_status: item.account_status, // ✅ REQUIRED
                     });
                     setShowEditModal(true);
                   }}
@@ -236,6 +241,49 @@ const User = () => {
               placeholder="Password"
               className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
             />
+            
+            {/* STATUS */}
+            <div className="mb-4">
+              <p className="text-sm text-gray-300 mb-2">Status</p>
+
+              <div className="flex gap-4">
+                {/* ACTIVE */}
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="status"
+                    value="active"
+                    checked={editUser.account_status === "active"}
+                    onChange={(e) =>
+                      setEditUser({
+                        ...editUser,
+                        account_status: e.target.value,
+                      })
+                    }
+                  />
+                  <span className="text-white">Active</span>
+                </label>
+
+                {/* INACTIVE */}
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="status"
+                    value="inactive"
+                    checked={editUser.account_status === "inactive"}
+                    onChange={(e) =>
+                      setEditUser({
+                        ...editUser,
+                        account_status: e.target.value,
+                      })
+                    }
+                  />
+                  <span className="text-white">Inactive</span>
+                </label>
+              </div>
+            </div>
+
+
 
             {/* BUTTONS */}
             <div className="flex justify-between mt-4">

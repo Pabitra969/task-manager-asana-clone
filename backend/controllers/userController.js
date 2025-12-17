@@ -81,7 +81,8 @@ async function deleteUsers(req, res) {
 
 async function updateUsers(req, res) {
   try {
-    const {user_id, email, first_name, last_name, password } = req.body;
+    const {user_id, email, first_name, last_name, password, account_status } = req.body;
+    console.log("from update user controller - " + req.body.account_status)
     if (!user_id) {
       return res.status(400).json({ message: 'User ID is required' });
     }
@@ -91,7 +92,7 @@ async function updateUsers(req, res) {
       password_hash = await hashPassword(password);
     }
 
-    const updatedUser = await updateUserById(user_id, { email, first_name, last_name, password_hash });
+    const updatedUser = await updateUserById(user_id, { email, first_name, last_name, password_hash, account_status });
 
     if (!updatedUser) {
       return res.status(404).json({ message: 'User not found'});
