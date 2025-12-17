@@ -24,6 +24,7 @@ async function login(req, res) {
     if (!user) return res.status(400).json({ message: 'Invalid credentials' });
     const ok = await comparePassword(password, user.password_hash);
     if (!ok) return res.status(400).json({ message: 'Invalid credentials' });
+    if(user.account_status === 'inactive') return res.status(400).json({ message: 'Account is inactive' });
     const token = signToken({ user_id: user.user_id });
     res.json({ token, user: { user_id: user.user_id, email: user.email, first_name: user.first_name, last_name: user.last_name, role: user.role }});
   } catch (err) {

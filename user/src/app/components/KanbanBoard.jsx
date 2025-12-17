@@ -14,9 +14,9 @@ const KanbanBoard = () => {
   const [tasks, setTasks] = useState([]);
 
   const handleDragEnd = ({ active, over }) => {
-  if (!over) return;
+    if (!over) return;
 
-  const taskId = Number(active.id.replace("task-", ""));
+    const taskId = Number(active.id.replace("task-", ""));
     const newStatusId = Number(over.id.replace("status-", ""));
 
     // Same column -> do nothing

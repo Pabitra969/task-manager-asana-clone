@@ -122,6 +122,14 @@ const User = () => {
 
                 {/* RIGHT SIDE ICONS */}
                 <div className="flex items-center space-x-4 ml-auto pr-10">
+                  {/* Active/Inactive */}
+                  <div className='flex items-center gap-3'>
+                    <div 
+                      className='h-3 w-3 rounded-full border border-[#646464] flex justify-center items-center text-[8px]' 
+                      style={{ backgroundColor: item.account_status === 'active' ? '#86efac' : '#ff3535' }}
+                    ></div>
+                    <p>{item.account_status}</p>
+                  </div>
 
                   {/* EDIT ICON */}
                   <div className='hover:cursor-pointer ' onClick={() => {
@@ -241,7 +249,7 @@ const User = () => {
               placeholder="Password"
               className="w-full mb-3 p-2 bg-black border border-gray-600 rounded text-white focus:outline-none focus:ring-0 focus:border-transparent"
             />
-            
+
             {/* STATUS */}
             <div className="mb-4">
               <p className="text-sm text-gray-300 mb-2">Status</p>
