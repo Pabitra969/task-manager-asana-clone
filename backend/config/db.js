@@ -151,8 +151,8 @@ const createDefaultStatuses = async () => {
 
     await pool.query(`INSERT INTO statuses (status_name, status_color, is_default) VALUES ('To Do', '#ADB0B8', TRUE)`);
     await pool.query(`INSERT INTO statuses (status_name, status_color, is_default) VALUES ('In Progress', '#6A9EFF', TRUE)`);
-    await pool.query(`INSERT INTO statuses (status_name, status_color, is_default) VALUES ('Done', '#FFA76C', TRUE)`);
-    await pool.query(`INSERT INTO statuses (status_name, status_color, is_default) VALUES ('Archived', '#6BCF7A', TRUE)`);
+    await pool.query(`INSERT INTO statuses (status_name, status_color, is_default) VALUES ('Done', '#6BCF7A', TRUE)`);
+    await pool.query(`INSERT INTO statuses (status_name, status_color, is_default) VALUES ('In Review', '#FFA76C, TRUE)`); 
     console.log('🎉 Default statuses created');
   } catch (err) {
     console.error('Error creating default statuses', err);
