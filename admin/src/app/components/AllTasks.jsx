@@ -40,6 +40,7 @@ const AllTasks = () => {
 
     const userMatch =
       filterUserId === "all" ||
+      (filterUserId === "unassigned" && !task.assigned_to) ||
       task.assigned_to?.user_id === Number(filterUserId);
 
     return projectMatch && statusMatch && userMatch;
@@ -235,23 +236,36 @@ const AllTasks = () => {
                   allLabel="All Users"
                   value={filterUserId}
                   onChange={setFilterUserId}
-                  options={users.map((u) => ({
-                    value: u.user_id,
-                    label: `${u.first_name} ${u.last_name}`,
-                    user: u,
-                  }))}
+                  options={[
+                    {
+                      value: "unassigned",
+                      label: "Unassigned",
+                    },
+                    ...users.map((u) => ({
+                      value: u.user_id,
+                      label: `${u.first_name} ${u.last_name}`,
+                      user: u,
+                    })),
+                  ]}
                   renderLabel={(opt) => (
                     <div className="flex items-center gap-2">
-                      <div className="h-5 w-5 rounded-full bg-blue-600 flex items-center justify-center text-[10px] font-bold">
-                        {opt.label
-                          .split(" ")
-                          .map((n) => n[0])
-                          .join("")}
-                      </div>
+                      {opt.value === "unassigned" ? (
+                        <div className="h-5 w-5 rounded-full bg-gray-600 flex items-center justify-center text-[10px] font-bold">
+                          —
+                        </div>
+                      ) : (
+                        <div className="h-5 w-5 rounded-full bg-blue-600 flex items-center justify-center text-[10px] font-bold">
+                          {opt.label
+                            .split(" ")
+                            .map((n) => n[0])
+                            .join("")}
+                        </div>
+                      )}
                       <span>{opt.label}</span>
                     </div>
                   )}
                 />
+
 
               </div>
             </div>
