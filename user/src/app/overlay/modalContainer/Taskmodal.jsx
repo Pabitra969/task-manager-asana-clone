@@ -239,12 +239,23 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
                   key={comment.comment_id}
                   className="bg-black/20 p-3 rounded-lg space-y-2"
                 >
-                  {/* Comment text */}
-                  <p className="text-xs text-white">
+                  {/* USER INFO */}
+                  <div className="flex items-center gap-2 text-xs text-[#ADB0B8]">
+                    <span className="font-semibold text-blue-300">
+                      {comment.user_name || "Unknown User"}
+                    </span>
+                    <span>•</span>
+                    <span>
+                      {new Date(comment.created_at).toLocaleString()}
+                    </span>
+                  </div>
+
+                  {/* COMMENT TEXT */}
+                  <p className="text-sm text-white">
                     {comment.comment_text}
                   </p>
 
-                  {/* File preview mapped to this comment */}
+                  {/* FILE PREVIEW */}
                   {file && (
                     <div
                       className="
@@ -258,7 +269,6 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
                     >
                       <Paperclip size={14} className="text-[#ADB0B8]" />
 
-                      {/* Preview */}
                       {isImage ? (
                         <img
                           src={fileUrl}
@@ -271,7 +281,6 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
                         </span>
                       )}
 
-                      {/* View */}
                       <a
                         href={fileUrl}
                         target="_blank"
@@ -282,10 +291,10 @@ export default function TaskModal({ open, onClose, task, setCurrTast, updateTask
                       </a>
                     </div>
                   )}
-
                 </div>
               );
             })}
+
 
 
             {/* Add Comments */}

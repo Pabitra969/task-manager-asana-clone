@@ -26,7 +26,12 @@ async function deleteComment({comment_id}) {
 
 async function getCommentsByTaskId(task_id) {
   const r = await db.query(
-    `SELECT * FROM comments WHERE task_id=$1 ORDER BY created_at ASC`,
+    `SELECT  c.comment_id, c.comment_text, c.created_at, c.file_id, u.user_id, u.first_name || ' ' || u.last_name AS user_name
+    FROM comments c
+    JOIN users u ON c.user_id = u.user_id
+    WHERE c.task_id = $1
+    ORDER BY c.created_at ASC
+    `,
     [task_id]
   );
   return r.rows;
