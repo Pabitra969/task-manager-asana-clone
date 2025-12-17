@@ -49,9 +49,9 @@ async function updateUserById(user_id, { email, first_name, last_name, role="use
     const res = await db.query(
       `UPDATE users 
       SET email = $1, first_name = $2, last_name = $3, role = $4, password_hash = $5, account_status = $6
-      WHERE user_id = $6
+      WHERE user_id = $7
       RETURNING *`,
-      [email, first_name, last_name, role, password_hash, user_id, account_status]
+      [email, first_name, last_name, role, password_hash, account_status, user_id ]
     );
     return res.rows[0];
   }
