@@ -22,7 +22,7 @@ const Navbar = () => {
   const currentTime = new Date().toLocaleTimeString("en-US", {
     hour: "numeric",
     minute: "numeric",
-    hour12: true
+    hour12: false
   });
 
   const [greeting, setGreeting] = useState("")
